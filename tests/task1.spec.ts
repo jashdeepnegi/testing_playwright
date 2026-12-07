@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test'
 
-test.only('task 1', async ({page}) => {
+test('task 1', async ({page}) => {
     await page.goto('https://www.amazon.in/');
     await page.locator('#twotabsearchtextbox').fill('samsung');
     // await page.locator('[id^="sac-suggestion-row-"]').nth(0).click();

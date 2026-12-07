@@ -359,7 +359,7 @@ Error: A snapshot doesn't exist at D:\Projects\testing_playwright\tests\example.
   76 | })
   77 | 
   78 | 
-  79 | test.only('verify homepage visual layout', async ({page}) => {
+  79 | test('verify homepage visual layout', async ({page}) => {
   80 |   await page.goto('https://playwright.dev/');
   81 | 
   82 |   // compare live page against 'homepage.png' baseline
