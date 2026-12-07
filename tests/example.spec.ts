@@ -17,6 +17,8 @@ test('has title', async ({ page }) => {
 
   // Expect a title "to contain" ascre substring.
   await expect(page).toHaveTitle(/Playwright1/);
+
+  
 });
 
 test("get started link", async ({ page }) => {
@@ -74,7 +76,7 @@ test('dummy', async ({page})=> {
 })
 
 
-test.only('verify homepage visual layout', async ({page}) => {
+test('verify homepage visual layout', async ({page}) => {
   await page.goto('https://playwright.dev/');
 
   // compare live page against 'homepage.png' baseline
@@ -82,6 +84,12 @@ test.only('verify homepage visual layout', async ({page}) => {
     maxDiffPixelRatio: 0.01, // tolerate up to 1% minor anti-aliasing diffs
 
   })
+
+})
+
+test('feature', async ({page}) => {
+  await page.goto("link");
+  await expect(page.locator('#ff')).toHaveValue('hell');
 
 })
 
