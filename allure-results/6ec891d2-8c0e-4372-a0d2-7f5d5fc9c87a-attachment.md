@@ -1,0 +1,900 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: task1.spec.ts >> task 1
+- Location: tests\task1.spec.ts:3:6
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: locator('[id^="sac-suggestion-row-"]') resolved to 20 elements:
+    1) <div role="row" aria-rowindex="1" id="sac-suggestion-row-1" aria-owns="sac-suggestion-row-1-cell-1">…</div> aka getByRole('row', { name: 'samsung s25 ultra 5g mobile' })
+    2) <div role="gridcell" class="s-suggestion-container" id="sac-suggestion-row-1-cell-1">…</div> aka getByRole('gridcell', { name: 'samsung s25 ultra 5g mobile' })
+    3) <div role="row" aria-rowindex="2" id="sac-suggestion-row-2" aria-owns="sac-suggestion-row-2-cell-1">…</div> aka getByRole('row', { name: 'samsung s25 ultra 5+g mobile' })
+    4) <div role="gridcell" class="s-suggestion-container" id="sac-suggestion-row-2-cell-1">…</div> aka getByRole('gridcell', { name: 'samsung s25 ultra 5+g mobile' })
+    5) <div role="row" aria-rowindex="3" id="sac-suggestion-row-3" aria-owns="sac-suggestion-row-3-cell-1">…</div> aka getByRole('row', { name: 'samsung s26', exact: true })
+    6) <div role="gridcell" class="s-suggestion-container" id="sac-suggestion-row-3-cell-1">…</div> aka getByRole('gridcell', { name: 'samsung s26', exact: true })
+    7) <div role="row" aria-rowindex="4" id="sac-suggestion-row-4" aria-owns="sac-suggestion-row-4-cell-1">…</div> aka getByRole('row', { name: 'samsung s26 ultra' })
+    8) <div role="gridcell" class="s-suggestion-container" id="sac-suggestion-row-4-cell-1">…</div> aka getByRole('gridcell', { name: 'samsung s26 ultra' })
+    9) <div role="row" aria-rowindex="5" id="sac-suggestion-row-5" aria-owns="sac-suggestion-row-5-cell-1">…</div> aka getByRole('row', { name: 'samsung s25 fe' })
+    10) <div role="gridcell" class="s-suggestion-container" id="sac-suggestion-row-5-cell-1">…</div> aka getByRole('gridcell', { name: 'samsung s25 fe' })
+    ...
+
+Call log:
+  - waiting for locator('[id^="sac-suggestion-row-"]')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f1e2]:
+  - navigation "Shortcuts menu" [ref=f1e3]:
+    - heading "Skip to" [level=2] [ref=f1e4]
+    - list "Skip to" [ref=f1e5]:
+      - listitem [ref=f1e6]:
+        - link "main content" [ref=f1e7] [cursor=pointer]:
+          - /url: "#skippedLink"
+          - text: Main content
+    - separator [aria-hidden] [ref=f1e8]
+    - heading "Keyboard shortcuts" [level=2] [ref=f1e9]
+    - list "Keyboard shortcuts" [ref=f1e10]:
+      - listitem [ref=f1e11]:
+        - link "Search, alt, forward slash" [ref=f1e12] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=f1e13]:
+            - generic [ref=f1e14]: Search
+            - generic [ref=f1e15]:
+              - generic [ref=f1e16]: alt
+              - generic [ref=f1e17]: +
+              - generic [ref=f1e18]: /
+      - listitem [ref=f1e19]:
+        - link "Cart, shift, alt, c" [ref=f1e20] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=f1e21]:
+            - generic [ref=f1e22]: Cart
+            - generic [ref=f1e23]:
+              - generic [ref=f1e24]: shift
+              - generic [ref=f1e25]: +
+              - generic [ref=f1e26]: alt
+              - generic [ref=f1e27]: +
+              - generic [ref=f1e28]: C
+      - listitem [ref=f1e29]:
+        - link "Home, shift, alt, h" [ref=f1e30] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=f1e31]:
+            - generic [ref=f1e32]: Home
+            - generic [ref=f1e33]:
+              - generic [ref=f1e34]: shift
+              - generic [ref=f1e35]: +
+              - generic [ref=f1e36]: alt
+              - generic [ref=f1e37]: +
+              - generic [ref=f1e38]: H
+      - listitem [ref=f1e39]:
+        - link "Your orders, shift, alt, o" [ref=f1e40] [cursor=pointer]:
+          - /url: javascript:void(0)
+          - generic [aria-hidden] [ref=f1e41]:
+            - generic [ref=f1e42]: Orders
+            - generic [ref=f1e43]:
+              - generic [ref=f1e44]: shift
+              - generic [ref=f1e45]: +
+              - generic [ref=f1e46]: alt
+              - generic [ref=f1e47]: +
+              - generic [ref=f1e48]: O
+      - listitem [ref=f1e49]:
+        - button "Show/hide shortcuts, shift, alt, z" [ref=f1e50] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f1e51]:
+            - generic [ref=f1e52]: Show/Hide shortcuts
+            - generic [ref=f1e53]:
+              - generic [ref=f1e54]: shift
+              - generic [ref=f1e55]: +
+              - generic [ref=f1e56]: alt
+              - generic [ref=f1e57]: +
+              - generic [ref=f1e58]: Z
+    - generic [ref=f1e59]: To move between items, use your keyboard's up or down arrows.
+  - banner [ref=f1e65]:
+    - navigation "Primary" [ref=f1e66]:
+      - generic [ref=f1e67]:
+        - generic [ref=f1e68]:
+          - link "Amazon.in" [ref=f1e70] [cursor=pointer]:
+            - /url: /ref=nav_logo
+            - generic: .in
+          - button "Delivering to Faridabad 121001 Update location" [ref=f1e73] [cursor=pointer]:
+            - generic [ref=f1e75]:
+              - generic [ref=f1e76]: Delivering to Faridabad 121001
+              - generic [ref=f1e77]: Update location
+        - search [ref=f1e80]:
+          - generic [ref=f1e83]:
+            - generic [ref=f1e84]: All
+            - combobox "Select the department you want to search in" [ref=f1e87] [cursor=pointer]:
+              - option "All Categories" [selected]
+              - option "Alexa Skills"
+              - option "Amazon Devices"
+              - option "Amazon Fashion"
+              - option "Amazon Fresh"
+              - option "Amazon Pharmacy"
+              - option "Appliances"
+              - option "Apps & Games"
+              - option "Audible Audiobooks"
+              - option "Baby"
+              - option "Beauty"
+              - option "Books"
+              - option "Car & Motorbike"
+              - option "Clothing & Accessories"
+              - option "Collectibles"
+              - option "Computers & Accessories"
+              - option "Deals"
+              - option "Electronics"
+              - option "Furniture"
+              - option "Garden & Outdoors"
+              - option "Gift Cards"
+              - option "Grocery & Gourmet Foods"
+              - option "Health & Personal Care"
+              - option "Home & Kitchen"
+              - option "Industrial & Scientific"
+              - option "Jewellery"
+              - option "Kindle Store"
+              - option "Luggage & Bags"
+              - option "Luxury Beauty"
+              - option "Movies & TV Shows"
+              - option "MP3 Music"
+              - option "Music"
+              - option "Musical Instruments"
+              - option "Office Products"
+              - option "Pet Supplies"
+              - option "Prime Video"
+              - option "Shoes & Handbags"
+              - option "Software"
+              - option "Sports, Fitness & Outdoors"
+              - option "Subscribe & Save"
+              - option "Tools & Home Improvement"
+              - option "Toys & Games"
+              - option "Under ₹500"
+              - option "Video Games"
+              - option "Watches"
+          - searchbox "Search Amazon.in" [active] [ref=f1e90]: samsung
+          - generic "Go" [ref=f1e93] [cursor=pointer]:
+            - button "Go" [ref=f1e94]
+        - generic [ref=f1e96]:
+          - generic [ref=f1e97]:
+            - link "Choose a language for shopping in Amazon India. The current selection is English (EN)." [ref=f1e98] [cursor=pointer]:
+              - /url: /customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang
+              - generic [ref=f1e101]:
+                - img "India" [ref=f1e102]
+                - generic [ref=f1e103]: EN
+            - button "Expand to Change Language or Country" [ref=f1e104] [cursor=pointer]
+          - generic [ref=f1e105]:
+            - link "Hello, sign in Account & Lists" [ref=f1e106] [cursor=pointer]:
+              - /url: https://www.amazon.in/ap/signin?openid.return_to=https%3A%2F%2Fwww.amazon.in%2F%3Fref_%3Dnav_ya_signin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0
+              - generic [ref=f1e107]: Hello, sign in
+              - generic [ref=f1e109]: Account & Lists
+            - button "Expand Account and Lists" [ref=f1e110] [cursor=pointer]
+          - link "Returns & Orders" [ref=f1e111] [cursor=pointer]:
+            - /url: /gp/css/order-history?ref_=nav_orders_first
+            - generic [ref=f1e112]: Returns
+            - generic [ref=f1e113]: "& Orders"
+          - link "0 items in cart" [ref=f1e114] [cursor=pointer]:
+            - /url: /gp/cart/view.html?ref_=nav_cart
+            - generic [aria-hidden] [ref=f1e116]: "0"
+            - generic [aria-hidden] [ref=f1e119]: Cart
+      - dialog [ref=f1e120]:
+        - grid [ref=f1e121]:
+          - rowgroup [ref=f1e122]:
+            - generic [ref=f1e123]:
+              - row [ref=f1e124]:
+                - gridcell [ref=f1e125] [cursor=pointer]:
+                  - button "samsung s25 ultra 5g mobile" [ref=f1e126]
+              - row [ref=f1e129]:
+                - gridcell [ref=f1e130] [cursor=pointer]:
+                  - button "samsung s25 ultra 5+g mobile" [ref=f1e131]
+              - row [ref=f1e134]:
+                - gridcell [ref=f1e135] [cursor=pointer]:
+                  - button "samsung s26" [ref=f1e136]
+              - row [ref=f1e139]:
+                - gridcell [ref=f1e140] [cursor=pointer]:
+                  - button "samsung s26 ultra" [ref=f1e141]
+              - row [ref=f1e144]:
+                - gridcell [ref=f1e145] [cursor=pointer]:
+                  - button "samsung s25 fe" [ref=f1e146]
+              - row [ref=f1e149]:
+                - gridcell [ref=f1e150] [cursor=pointer]:
+                  - button "samsung a56 5g" [ref=f1e151]
+              - row [ref=f1e154]:
+                - gridcell [ref=f1e155] [cursor=pointer]:
+                  - button "samsung 5g mobile phone" [ref=f1e156]
+              - row [ref=f1e159]:
+                - gridcell [ref=f1e160] [cursor=pointer]:
+                  - button "samsung a36 5g" [ref=f1e161]
+              - row [ref=f1e164]:
+                - gridcell [ref=f1e165] [cursor=pointer]:
+                  - button "samsung a36 5+g" [ref=f1e166]
+              - row [ref=f1e169]:
+                - gridcell [ref=f1e170] [cursor=pointer]:
+                  - button "samsung a17 5g" [ref=f1e171]
+        - status [ref=f1e174]: Prefix samsung, 10 individual suggestions
+      - generic [ref=f1e175]:
+        - button "Open All Categories Menu" [ref=f1e177] [cursor=pointer]:
+          - generic [ref=f1e179]: All
+        - list [ref=f1e183]:
+          - listitem [ref=f1e184]:
+            - link "Amazon Pay" [ref=f1e186] [cursor=pointer]:
+              - /url: /gp/sva/dashboard?ref_=nav_cs_apay
+          - listitem [ref=f1e187]:
+            - link "Mobiles" [ref=f1e189] [cursor=pointer]:
+              - /url: /mobile-phones/b/?ie=UTF8&node=1389401031&ref_=nav_cs_mobiles
+          - listitem [ref=f1e190]:
+            - link "Flights" [ref=f1e192] [cursor=pointer]:
+              - /url: /flights?ref_=nav_cs_apay_desktop_topnav_flights
+          - listitem [ref=f1e193]:
+            - link "Today's Deals" [ref=f1e195] [cursor=pointer]:
+              - /url: /deals?ref_=nav_cs_gb
+          - listitem [ref=f1e196]:
+            - link "Coupons" [ref=f1e198] [cursor=pointer]:
+              - /url: /coupons?ref_=nav_cs_coupons
+          - listitem [ref=f1e199]:
+            - link "New Releases" [ref=f1e201] [cursor=pointer]:
+              - /url: /gp/new-releases/?ref_=nav_cs_newreleases
+          - listitem [ref=f1e202]:
+            - link "Electronics" [ref=f1e204] [cursor=pointer]:
+              - /url: /electronics/b/?ie=UTF8&node=976419031&ref_=nav_cs_electronics
+          - listitem [ref=f1e205]:
+            - link "Bestsellers" [ref=f1e207] [cursor=pointer]:
+              - /url: /gp/bestsellers/?ref_=nav_cs_bestsellers
+          - listitem [ref=f1e208]:
+            - link "Fashion" [ref=f1e210] [cursor=pointer]:
+              - /url: /gp/browse.html?node=6648217031&ref_=nav_cs_fashion
+          - listitem [ref=f1e211]:
+            - link "Computers" [ref=f1e213] [cursor=pointer]:
+              - /url: /computers-and-accessories/b/?ie=UTF8&node=976392031&ref_=nav_cs_pc
+          - listitem [ref=f1e214]:
+            - link "Pet Supplies" [ref=f1e216] [cursor=pointer]:
+              - /url: /Pet-Supplies/b/?ie=UTF8&node=2454181031&ref_=nav_cs_pets
+          - listitem [ref=f1e217]:
+            - link "Sports, Fitness & Outdoors" [ref=f1e219] [cursor=pointer]:
+              - /url: /Sports/b/?ie=UTF8&node=1984443031&ref_=nav_cs_sports
+          - listitem [ref=f1e220]:
+            - link "Custom Products" [ref=f1e222] [cursor=pointer]:
+              - /url: /Amazon-Custom/b/?ie=UTF8&node=32615889031&ref_=nav_cs_custom
+          - listitem [ref=f1e223]:
+            - link "Home & Kitchen" [ref=f1e225] [cursor=pointer]:
+              - /url: /Home-Kitchen/b/?ie=UTF8&node=976442031&ref_=nav_cs_home
+          - listitem [ref=f1e226]:
+            - link "Video Games" [ref=f1e228] [cursor=pointer]:
+              - /url: /video-games/b/?ie=UTF8&node=976460031&ref_=nav_cs_video_games
+          - listitem [ref=f1e229]:
+            - link "Books" [ref=f1e231] [cursor=pointer]:
+              - /url: /Books/b/?ie=UTF8&node=976389031&ref_=nav_cs_books
+          - listitem [ref=f1e232]:
+            - link "Kindle eBooks" [ref=f1e234] [cursor=pointer]:
+              - /url: /Kindle-eBooks/b/?ie=UTF8&node=1634753031&ref_=nav_cs_kindle_books
+          - listitem [ref=f1e235]:
+            - link "Baby" [ref=f1e237] [cursor=pointer]:
+              - /url: /Baby/b/?ie=UTF8&node=1571274031&ref_=nav_cs_baby
+          - listitem [ref=f1e238]:
+            - link "Toys & Games" [ref=f1e240] [cursor=pointer]:
+              - /url: /Toys-Games/b/?ie=UTF8&node=1350380031&ref_=nav_cs_toys
+          - listitem [ref=f1e241]:
+            - generic [ref=f1e242]:
+              - link "Fresh" [ref=f1e243] [cursor=pointer]:
+                - /url: /fresh?ref_=nav_cs_grocery
+              - button "Fresh Details" [ref=f1e244] [cursor=pointer]
+          - listitem [ref=f1e245]:
+            - link "Grocery & Gourmet Foods" [ref=f1e247] [cursor=pointer]:
+              - /url: /Gourmet-Specialty-Foods/b/?ie=UTF8&node=2454178031&ref_=nav_cs_grocery
+          - listitem [ref=f1e248]:
+            - link "Car & Motorbike" [ref=f1e250] [cursor=pointer]:
+              - /url: /Car-Motorbike-Store/b/?ie=UTF8&node=4772060031&ref_=nav_cs_automotive
+          - listitem [ref=f1e251]:
+            - link "Customer Service" [ref=f1e253] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=200507590&ref_=nav_cs_help
+          - listitem [ref=f1e254]:
+            - link "Gift Cards" [ref=f1e256] [cursor=pointer]:
+              - /url: /gift-card-store/b/?ie=UTF8&node=3704982031&ref_=nav_cs_gc
+          - listitem [ref=f1e257]:
+            - link "Home Improvement" [ref=f1e259] [cursor=pointer]:
+              - /url: /Home-Improvement/b/?ie=UTF8&node=4286640031&ref_=nav_cs_hi
+          - listitem [ref=f1e260]:
+            - link "Audible" [ref=f1e262] [cursor=pointer]:
+              - /url: /Audible-Books-and-Originals/b/?ie=UTF8&node=17941593031&ref_=nav_cs_audible
+          - listitem [ref=f1e263]:
+            - link "Beauty & Personal Care" [ref=f1e265] [cursor=pointer]:
+              - /url: /beauty/b/?ie=UTF8&node=1355016031&ref_=nav_cs_beauty
+          - listitem [ref=f1e266]:
+            - generic [ref=f1e267]:
+              - link "Prime" [ref=f1e268] [cursor=pointer]:
+                - /url: /prime?ref_=nav_cs_primelink_nonmember
+              - button "Prime Details" [ref=f1e269] [cursor=pointer]
+          - listitem [ref=f1e270]:
+            - link "Subscribe & Save" [ref=f1e272] [cursor=pointer]:
+              - /url: /auto-deliveries/landing?ref_=nav_cs_sns
+          - listitem [ref=f1e273]:
+            - link "AmazonBasics" [ref=f1e275] [cursor=pointer]:
+              - /url: /b/?node=6637738031&ref_=nav_cs_amazonbasics
+  - main [ref=f1e280]:
+    - generic [ref=f1e283]:
+      - list [ref=f1e285]:
+        - listitem [ref=f1e286]:
+          - generic [ref=f1e294]:
+            - link "Trending right now Starting ₹499 Pull up bars" [ref=f1e295] [cursor=pointer]:
+              - /url: /b/ref=pullupbarGW/?_encoding=UTF8&_encoding=UTF8&node=218627974031&ref_=pd_hp_d_r_atf_unk&pd_rd_w=Dnfxd&content-id=amzn1.sym.9c9f49f8-2674-4422-825c-f981270c8804&pf_rd_p=9c9f49f8-2674-4422-825c-f981270c8804&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29
+              - generic [ref=f1e298]:
+                - generic [ref=f1e299]: Trending right now
+                - heading "Starting ₹499 Pull up bars" [level=3] [ref=f1e300]
+            - 'region "Video Player: Starting ₹499 Pull up bars" [ref=f1e304]':
+              - application [ref=f1e305]
+              - 'button "Pause: Starting ₹499 Pull up bars" [ref=f1e307] [cursor=pointer]':
+                - generic [aria-hidden] [ref=f1e308]: 
+                - generic [ref=f1e309]: Pause
+              - text: 
+        - listitem [ref=f1e310]:
+          - generic [ref=f1e314]:
+            - link "Under ₹399 T-shirts & polos Souled store Bewakoof Men *T&C apply" [ref=f1e315] [cursor=pointer]:
+              - /url: https://www.amazon.in/s/?_encoding=UTF8&i=apparel&bbn=1968120031&rh=n%3A1968120031%2Cp_85%3A10440599031%2Cp_36%3A-40000%2Cp_28%3AT-shirt%257Cpolos%257Ctshirt%257Ctshirts&s=exact-aware-popularity-rank&hidden-keywords=-Sleeveless-tank-vest-woman-women-boy-girl-kid-Epaulettes-pack-holder-accessories-B08L858NGB-kids-girls-B0DZP58D3L-formal-accessories-eyewear-band-button-socks-formal&pd_rd_w=oBhKg&content-id=amzn1.sym.c91b4363-8f58-4224-9cef-400b0cc9c831&pf_rd_p=c91b4363-8f58-4224-9cef-400b0cc9c831&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_unk
+              - generic:
+                - generic:
+                  - generic:
+                    - heading "Under ₹399" [level=3]
+                    - generic: T-shirts & polos
+                  - generic:
+                    - generic:
+                      - img "Souled store Bewakoof"
+              - img "Men" [ref=f1e317]
+              - generic [ref=f1e318]: "*T&C apply"
+            - generic:
+              - generic [aria-hidden]: "*T&C apply"
+        - listitem [ref=f1e319]:
+          - generic [ref=f1e325]:
+            - link [ref=f1e326] [cursor=pointer]:
+              - /url: /events/deals/?_encoding=UTF8&_encoding=UTF8&ref_=dealz_wd_pd_see_more&bubble-id=deals-contextual-link&dynamicBubble=%7B%2522collectionId%2522%3A%2522deals-contextual-link%2522%2C%2522departmentsIncluded%2522%3A%5B1389378031%2C4205447031%2C7355812031%2C1983639031%5D%7D&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29
+              - heading "Shop popular deals" [level=3] [ref=f1e330]
+            - list [ref=f1e334]:
+              - listitem [ref=f1e335]:
+                - generic [ref=f1e337]:
+                  - link [aria-hidden] [ref=f1e339] [cursor=pointer]:
+                    - /url: /Ambrane-Charging-Smartphones-Technology-ABCC-60/dp/B0D1G3KTRS/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                  - link "Ambrane 60W Type-C Fast Charging Cable for Smartphones, Tablets, Laptops, iPhone 15 & Other C Devices, PD Technology, 480Mbps Data Sync, 1.2M (ABCC-60, White) 25% off" [ref=f1e345] [cursor=pointer]:
+                    - /url: /Ambrane-Charging-Smartphones-Technology-ABCC-60/dp/B0D1G3KTRS/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                    - generic [ref=f1e346]: Ambrane 60W Type-C Fast Charging Cable for Smartphones, Tablets, Laptops, iPhone 15 & Other C Devices, PD Technology, 480Mbps Data Sync, 1.2M (ABCC-60, White)
+                    - generic [ref=f1e347]: 25% off
+              - listitem [ref=f1e349]:
+                - generic [ref=f1e351]:
+                  - link [aria-hidden] [ref=f1e353] [cursor=pointer]:
+                    - /url: /Homesake%C2%AE-Tungsten-Filament-Decoration-Restaurant/dp/B0CX1XJ3KF/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                  - link "Homesake® Edison Tungsten Filament Round Antique Glass G45 Light Bulbs Vintage Base E27 Bulb Yellow Light For Home Decoration Living Room/Hall/Balcony/Restaurant Bar Lighting 73% off" [ref=f1e359] [cursor=pointer]:
+                    - /url: /Homesake%C2%AE-Tungsten-Filament-Decoration-Restaurant/dp/B0CX1XJ3KF/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                    - generic [ref=f1e360]: Homesake® Edison Tungsten Filament Round Antique Glass G45 Light Bulbs Vintage Base E27 Bulb Yellow Light For Home Decoration Living Room/Hall/Balcony/Restaurant Bar Lighting
+                    - generic [ref=f1e361]: 73% off
+              - listitem [ref=f1e363]:
+                - generic [ref=f1e365]:
+                  - link [aria-hidden] [ref=f1e367] [cursor=pointer]:
+                    - /url: /DeWalt-DCN660D2-QW-Cordless-Li-Ion-Brushless/dp/B0160ROZOS/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                  - link "DEWALT DCN660D2 18V XR Li-ion Cordless 110 Nail Capacity Nailer with Brushless motor and 2x2.0Ah batteries included 31% off" [ref=f1e373] [cursor=pointer]:
+                    - /url: /DeWalt-DCN660D2-QW-Cordless-Li-Ion-Brushless/dp/B0160ROZOS/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                    - generic [ref=f1e374]: DEWALT DCN660D2 18V XR Li-ion Cordless 110 Nail Capacity Nailer with Brushless motor and 2x2.0Ah batteries included
+                    - generic [ref=f1e375]: 31% off
+              - listitem [ref=f1e377]:
+                - generic [ref=f1e379]:
+                  - link [aria-hidden] [ref=f1e381] [cursor=pointer]:
+                    - /url: /crocs-Womens-CaprVSportFlipW-Slipper-206780-410/dp/B09NMCM7X8/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                  - link "Crocs Women Capri Flip 206780-410 Navy W4 40% off" [ref=f1e387] [cursor=pointer]:
+                    - /url: /crocs-Womens-CaprVSportFlipW-Slipper-206780-410/dp/B09NMCM7X8/?_encoding=UTF8&pd_rd_w=cAPuP&content-id=amzn1.sym.30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_p=30f99614-79d7-4c06-9657-812ef583ee6e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_dealz_wd_pd
+                    - generic [ref=f1e388]: Crocs Women Capri Flip 206780-410 Navy W4
+                    - generic [ref=f1e389]: 40% off
+        - listitem [ref=f1e391]:
+          - generic [ref=f1e399]:
+            - link "Win up to ₹300 back fz *Terms & conditions apply Funzone" [ref=f1e400] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&_encoding=UTF8&node=212432087031&ref_=pd_hp_d_r_stg_unk&pd_rd_w=khRS1&content-id=amzn1.sym.6e1d90e6-f715-4b9d-88d6-3e7055533190&pf_rd_p=6e1d90e6-f715-4b9d-88d6-3e7055533190&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=FuBU4&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29
+              - generic [ref=f1e402]:
+                - heading "Win up to ₹300 back" [level=3] [ref=f1e404]
+                - img "fz" [ref=f1e409]
+              - generic [ref=f1e410]: "*Terms & conditions apply"
+              - img "Funzone" [ref=f1e411]
+            - 'region "Video Player: Win up to ₹300 back" [ref=f1e413]':
+              - application [ref=f1e414]
+              - generic [ref=f1e415] [cursor=pointer]
+              - 'button "Play: Win up to ₹300 back" [ref=f1e417] [cursor=pointer]':
+                - generic [aria-hidden] [ref=f1e418]: 
+                - generic [ref=f1e419]: Play
+              - text: 
+        - listitem [ref=f1e420]:
+          - generic [ref=f1e424]:
+            - link "Under ₹399 Bestselling kurtas Kurta Kurta *T&C apply" [ref=f1e425] [cursor=pointer]:
+              - /url: https://www.amazon.in/s/?_encoding=UTF8&i=apparel&bbn=1968253031&rh=n%3A1968255031%2Cp_36%3A-40000%2Cp_85%3A10440599031%2Cp_28%3AKurta%257CKurtis%257Ckurta%257Ckurtas%257Ckurti%257Ckurtis%257Clehenga%257Csalwar&s=exact-aware-popularity-rank&hidden-keywords=-girl-B0D9DPYLZG-pant-trousers-shirt-tshirt&pd_rd_w=hN4ep&content-id=amzn1.sym.10fb79bf-e7ec-4826-a3d2-3e8c9e1c4304&pf_rd_p=10fb79bf-e7ec-4826-a3d2-3e8c9e1c4304&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_atf_unk
+              - generic:
+                - generic:
+                  - generic:
+                    - heading "Under ₹399" [level=3]
+                    - generic: Bestselling kurtas
+                  - generic:
+                    - generic:
+                      - img "Kurta"
+              - img "Kurta" [ref=f1e427]
+              - generic [ref=f1e428]: "*T&C apply"
+            - generic:
+              - generic [aria-hidden]: "*T&C apply"
+        - listitem [ref=f1e429]:
+          - generic [ref=f1e437]:
+            - link "Under ₹999 Everyday kitchen essentials Shark Ninja | Agaro ALtext-Test" [ref=f1e438] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&_encoding=UTF8&i=kitchen&bbn=220561432031&rh=n%3A220561432031%2Cp_85%3A10440599031%2Cp_36%3A-100000&dc=&qid=1794331795&rnid=3444809031&ref=sr_nr_p_36_0_0&ref_=pd_hp_d_r_atf_unk&pd_rd_w=zjNJ6&content-id=amzn1.sym.cf0b448e-6d10-4470-ad3e-692df3427792&pf_rd_p=cf0b448e-6d10-4470-ad3e-692df3427792&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29
+              - generic [ref=f1e440]:
+                - generic [ref=f1e441]:
+                  - heading "Under ₹999" [level=3] [ref=f1e442]
+                  - generic [ref=f1e445]: Everyday kitchen essentials
+                - img "Shark Ninja | Agaro" [ref=f1e448]
+              - img "ALtext-Test" [ref=f1e449]
+            - 'region "Video Player: Under ₹999" [ref=f1e451]':
+              - application [ref=f1e452]
+              - generic [ref=f1e453] [cursor=pointer]
+              - generic [ref=f1e454]:
+                - 'button "Play: Under ₹999" [ref=f1e455] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f1e456]: 
+                  - generic [ref=f1e457]: Play
+                - 'button "Unmute: Under ₹999" [ref=f1e458] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f1e459]: 
+                  - generic [ref=f1e460]: Unmute
+                - text: 
+              - text: 
+        - listitem [ref=f1e461]:
+          - generic [ref=f1e469]:
+            - link [ref=f1e470] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&_encoding=UTF8&k=casseroles&i=kitchen&rh=n%3A1380151031%2Cp_36%3A-99900&s=exact-aware-popularity-rank&qid=1794332455&rnid=3444809031&ref=sr_nr_p_36_0_0&ref_=pd_hp_d_r_atf_unk&pd_rd_w=K8pTF&content-id=amzn1.sym.43882936-3328-4137-8ae5-67c0742264cb&pf_rd_p=43882936-3328-4137-8ae5-67c0742264cb&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=fjzMc&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29
+              - generic [ref=f1e472]:
+                - heading "Under ₹999 Casseroles" [level=3] [ref=f1e474]
+                - img "Shark Ninja | Agaro" [ref=f1e479]
+              - img "ALtext-Test" [ref=f1e480]
+            - 'region "Video Player: Under ₹999 Casseroles" [ref=f1e482]':
+              - application [ref=f1e483]
+              - generic [ref=f1e484] [cursor=pointer]
+              - 'button "Play: Under ₹999 Casseroles" [ref=f1e486] [cursor=pointer]':
+                - generic [aria-hidden] [ref=f1e487]: 
+                - generic [ref=f1e488]: Play
+              - text: 
+        - listitem "Loading more" [ref=f1e489]
+      - link "Carousel next slide" [ref=f1e495] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=f1e496]:
+      - generic [ref=f1e498]:
+        - link "Starting ₹199 | Deals on RC cars & more - Explore more toys" [ref=f1e500] [cursor=pointer]:
+          - /url: /b/?_encoding=UTF8&node=1350380031&pd_rd_w=Zlw9K&content-id=amzn1.sym.43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_p=43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+          - heading "Starting ₹199 | Deals on RC cars & more" [level=3] [ref=f1e502]:
+            - generic [ref=f1e503]:
+              - generic [ref=f1e504]: Starting ₹199 | Deals on RC cars & more
+              - generic [aria-hidden] [ref=f1e505]: Starting ₹199 | Deals on RC cars & more
+        - list [ref=f1e509]:
+          - listitem [ref=f1e510]:
+            - link "RC cars" [ref=f1e511] [cursor=pointer]:
+              - /url: /s/ref=rccarsrecJAN25/?_encoding=UTF8&bbn=26279652031&rh=n%3A26279652031%2Cp_n_deal_type%3A26921224031&dc=&qid=1717185425&rnid=26921223031&ref=lp_26279652031_nr_p_n_deal_type_1&pd_rd_w=Zlw9K&content-id=amzn1.sym.43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_p=43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Remote control cars" [ref=f1e512]
+              - generic [ref=f1e515]:
+                - generic [ref=f1e516]: RC cars
+                - generic [aria-hidden] [ref=f1e517]: RC cars
+          - listitem [ref=f1e518]:
+            - link "Toy airplanes" [ref=f1e519] [cursor=pointer]:
+              - /url: /s/ref=airplanesrecJAN25/?_encoding=UTF8&i=toys&bbn=1350380031&rh=n%3A27400342031&fs=true&ref=lp_27400342031_sar&pd_rd_w=Zlw9K&content-id=amzn1.sym.43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_p=43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Motor cycles" [ref=f1e520]
+              - generic [ref=f1e523]:
+                - generic [ref=f1e524]: Toy airplanes
+                - generic [aria-hidden] [ref=f1e525]: Toy airplanes
+          - listitem [ref=f1e526]:
+            - link "Toy buses" [ref=f1e527] [cursor=pointer]:
+              - /url: /s/ref=toybusesrec/?_encoding=UTF8&k=kids%20buses%20toy&rh=n%3A27400335031&ref=nb_sb_noss&pd_rd_w=Zlw9K&content-id=amzn1.sym.43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_p=43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Buses" [ref=f1e528]
+              - generic [ref=f1e531]:
+                - generic [ref=f1e532]: Toy buses
+                - generic [aria-hidden] [ref=f1e533]: Toy buses
+          - listitem [ref=f1e534]:
+            - link "Motor vehicle playsets" [ref=f1e535] [cursor=pointer]:
+              - /url: /s/ref=vehicleplaysetrec/?_encoding=UTF8&i=toys&rh=n%3A1378253031&s=popularity-rank&fs=true&ref=lp_1378253031_sar&pd_rd_w=Zlw9K&content-id=amzn1.sym.43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_p=43ceb72d-0141-407f-8f89-5039178dfa5e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Motor vehicle playsets" [ref=f1e536]
+              - generic [ref=f1e539]:
+                - generic [ref=f1e540]: Motor vehicle playsets
+                - generic [aria-hidden] [ref=f1e541]: Motor vehicle plays…
+      - generic [ref=f1e544]:
+        - link "Customers’ Most-Loved Fashion for you - Explore more" [ref=f1e546] [cursor=pointer]:
+          - /url: /s/?_encoding=UTF8&node=50916365031&pd_rd_w=8gzJK&content-id=amzn1.sym.b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_p=b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_gw_cml
+          - heading "Customers’ Most-Loved Fashion for you" [level=3] [ref=f1e548]:
+            - generic [ref=f1e549]:
+              - generic [ref=f1e550]: Customers’ Most-Loved Fashion for you
+              - generic [aria-hidden] [ref=f1e551]: Customers’ Most-Loved Fashion for you
+        - list [ref=f1e555]:
+          - listitem [ref=f1e556]:
+            - link [ref=f1e561] [cursor=pointer]:
+              - /url: /Jockey-Crew-T-Shirt-Women-AW88_White_XL/dp/B09MFMVVK5/?_encoding=UTF8&pd_rd_w=8gzJK&content-id=amzn1.sym.b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_p=b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_gw_cml
+              - img "Jockey Cotton Blend Crew Neck T-Shirt For Women AW88_White_XL, Relaxed Fit" [ref=f1e564]
+          - listitem [ref=f1e566]:
+            - link [ref=f1e571] [cursor=pointer]:
+              - /url: /PUMA-Smashic-Comfort-Casual-Sneakers/dp/B0DV6GP31C/?_encoding=UTF8&pd_rd_w=8gzJK&content-id=amzn1.sym.b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_p=b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_gw_cml
+              - img "PUMA | Smashic Comfort Casual Sneakers" [ref=f1e574]
+          - listitem [ref=f1e576]:
+            - link [ref=f1e581] [cursor=pointer]:
+              - /url: /Skechers-Womens-Casual-Shoes-SUMMITS-896222ID-CCAQ-6-Charcoal-Aqua/dp/B0DFMJ2NN3/?_encoding=UTF8&pd_rd_w=8gzJK&content-id=amzn1.sym.b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_p=b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_gw_cml
+              - img "Skechers-Women's Casual Shoes-SUMMITS-896222ID-CCAQ-6 Charcoal/Aqua" [ref=f1e584]
+          - listitem [ref=f1e586]:
+            - link [ref=f1e591] [cursor=pointer]:
+              - /url: /Leriya-Fashion-Polo-Neck-T-Shirt-Black-XXL/dp/B0BRVGGQSM/?_encoding=UTF8&pd_rd_w=8gzJK&content-id=amzn1.sym.b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_p=b919c641-8e33-49fa-a820-0b6961c2556f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_gw_cml
+              - img "Leriya Fashion Mens Poly Cotton T-Shirt Regular Fit Casual (LF-MT-1015_Black_XXL)" [ref=f1e594]
+      - generic [ref=f1e597]:
+        - link "Latest TVs from your favourite brands | Amazon Exclusive - See all" [ref=f1e599] [cursor=pointer]:
+          - /url: /b/?_encoding=UTF8&node=1389396031&pd_rd_w=CUBhH&content-id=amzn1.sym.f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_p=f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+          - heading "Latest TVs from your favourite brands | Amazon Exclusive" [level=3] [ref=f1e601]:
+            - generic [ref=f1e602]:
+              - generic [ref=f1e603]: Latest TVs from your favourite brands | Amazon Exclusive
+              - generic [aria-hidden] [ref=f1e604]: Latest TVs from your favourite brands | Amazon…
+        - list [ref=f1e608]:
+          - listitem [ref=f1e609]:
+            - link "Xiaomi QLED TV" [ref=f1e610] [cursor=pointer]:
+              - /url: /stores/page/preview/ref=man_sbc_LA_HALO1_BAU_NOV23_3/ref=man_sbc_LA_HALO1_BAU_NOV23_3/?_encoding=UTF8&_encoding=UTF8&_encoding=UTF8&_encoding=UTF8&isPreview=1&isSlp=1&asins=B0F3JKY28G%2CB0F3JL33DW&pd_rd_w=CUBhH&content-id=amzn1.sym.f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_p=f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Xiaomi QLED TV" [ref=f1e611]
+              - generic [ref=f1e614]:
+                - generic [ref=f1e615]: Xiaomi QLED TV
+                - generic [aria-hidden] [ref=f1e616]: Xiaomi QLED TV
+          - listitem [ref=f1e617]:
+            - link "Lumio Vision 9 4K TV" [ref=f1e618] [cursor=pointer]:
+              - /url: /dp/B0F39P7G4T/?_encoding=UTF8&pd_rd_w=CUBhH&content-id=amzn1.sym.f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_p=f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Above50" [ref=f1e619]
+              - generic [ref=f1e622]:
+                - generic [ref=f1e623]: Lumio Vision 9 4K TV
+                - generic [aria-hidden] [ref=f1e624]: Lumio Vision 9 4K TV
+          - listitem [ref=f1e625]:
+            - link "Samsung QLED TV" [ref=f1e626] [cursor=pointer]:
+              - /url: /dp/B0F43CHDSN/?_encoding=UTF8&pd_rd_w=CUBhH&content-id=amzn1.sym.f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_p=f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "30to50" [ref=f1e627]
+              - generic [ref=f1e630]:
+                - generic [ref=f1e631]: Samsung QLED TV
+                - generic [aria-hidden] [ref=f1e632]: Samsung QLED TV
+          - listitem [ref=f1e633]:
+            - link "Xiaomi 4K TV" [ref=f1e634] [cursor=pointer]:
+              - /url: /stores/page/preview/ref=man_sbc_LA_HALO1_BAU_NOV23_3/ref=man_sbc_LA_HALO1_BAU_NOV23_3/?_encoding=UTF8&_encoding=UTF8&_encoding=UTF8&_encoding=UTF8&isPreview=1&isSlp=1&asins=B0F3JLSRZQ%2CB0F3JP4TWW&pd_rd_w=CUBhH&content-id=amzn1.sym.f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_p=f1e50cd9-da65-4435-bafe-0a5815bffac1&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Above50" [ref=f1e635]
+              - generic [ref=f1e638]:
+                - generic [ref=f1e639]: Xiaomi 4K TV
+                - generic [aria-hidden] [ref=f1e640]: Xiaomi 4K TV
+      - generic [ref=f1e643]:
+        - link "Customers’ Most-Loved products - Explore more" [ref=f1e645] [cursor=pointer]:
+          - /url: /b/?_encoding=UTF8&node=30631803031&pd_rd_w=ZWtfE&content-id=amzn1.sym.781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_p=781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_ohl_gw_cml
+          - heading "Customers’ Most-Loved products" [level=3] [ref=f1e647]:
+            - generic [ref=f1e648]:
+              - generic [ref=f1e649]: Customers’ Most-Loved products
+              - generic [aria-hidden] [ref=f1e650]: Customers’ Most-Loved products
+        - list [ref=f1e654]:
+          - listitem [ref=f1e655]:
+            - link [ref=f1e660] [cursor=pointer]:
+              - /url: /Kemflo-PS-05-Polypropylene-Purerite-Multicolour/dp/B01DF7GS1O/?_encoding=UTF8&pd_rd_w=ZWtfE&content-id=amzn1.sym.781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_p=781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_ohl_gw_cml
+              - img "Kemflo Polypropylene Purerite Sediment Water Filter - 4 Pcs" [ref=f1e663]
+          - listitem [ref=f1e665]:
+            - link [ref=f1e670] [cursor=pointer]:
+              - /url: /Nirmalaya-Organic-Sambrani-Pooja-Jatamassi/dp/B0BC1KVT3R/?_encoding=UTF8&pd_rd_w=ZWtfE&content-id=amzn1.sym.781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_p=781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_ohl_gw_cml
+              - img "Nirmalaya Premium Organic Cow Dung Havan Cups | Pack of 15 with Holder | 100% Natural Organic Cups | Blend of Guggal, Lobaan & Natural Herbs | Ideal for Pooja, Meditation, Yoga and Aromatherapy" [ref=f1e673]
+          - listitem [ref=f1e675]:
+            - link [ref=f1e680] [cursor=pointer]:
+              - /url: /Pranjals-Handcrafted-Krishna-Playing-Hanging/dp/B08VWJYRFM/?_encoding=UTF8&pd_rd_w=ZWtfE&content-id=amzn1.sym.781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_p=781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_ohl_gw_cml
+              - img "pranjals house Metal Krishna Playing Basuri Round Frame Wall Hanging For Decor (23\" Multicolour)" [ref=f1e683]
+          - listitem [ref=f1e685]:
+            - link [ref=f1e690] [cursor=pointer]:
+              - /url: /Bajaj-Browning-Controls-Mid-Cycle-Warranty/dp/B0073QGKAS/?_encoding=UTF8&pd_rd_w=ZWtfE&content-id=amzn1.sym.781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_p=781f8485-42c4-42ee-8531-effe3d1dfca4&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_a2i_ohl_gw_cml
+              - img "Bajaj ATX 4 750 watts 2-Slice Pop-up Toaster | Dust Cover & Slide Out Crumb Tray | 6-Level Browning Controls | Mid-Cycle Cancel Feature | 2-Yr Warranty | 750 watts | Electric Toaster 【White】" [ref=f1e693]
+      - generic [ref=f1e696]:
+        - link "Up to 60% off | Bestselling stationery supplies & more - See all" [ref=f1e698] [cursor=pointer]:
+          - /url: /b/ref=op_bau/?_encoding=UTF8&node=2454172031&pd_rd_w=4Zuu6&content-id=amzn1.sym.210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_p=210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+          - heading "Up to 60% off | Bestselling stationery supplies & more" [level=3] [ref=f1e700]:
+            - generic [ref=f1e701]:
+              - generic [ref=f1e702]: Up to 60% off | Bestselling stationery supplies & more
+              - generic [aria-hidden] [ref=f1e703]: Up to 60% off | Bestselling stationery supplies & more
+        - list [ref=f1e707]:
+          - listitem [ref=f1e708]:
+            - link "Pens & pencils" [ref=f1e709] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=81442881031&pd_rd_w=4Zuu6&content-id=amzn1.sym.210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_p=210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Pens" [ref=f1e710]
+              - generic [ref=f1e713]:
+                - generic [ref=f1e714]: Pens & pencils
+                - generic [aria-hidden] [ref=f1e715]: Pens & pencils
+          - listitem [ref=f1e716]:
+            - link "Notebooks & diaries" [ref=f1e717] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=2454172031&pd_rd_w=4Zuu6&content-id=amzn1.sym.210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_p=210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Notebooks" [ref=f1e718]
+              - generic [ref=f1e721]:
+                - generic [ref=f1e722]: Notebooks & diaries
+                - generic [aria-hidden] [ref=f1e723]: Notebooks & diaries
+          - listitem [ref=f1e724]:
+            - link "Art & crafts" [ref=f1e725] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=82147356031&pd_rd_w=4Zuu6&content-id=amzn1.sym.210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_p=210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Art Supplies" [ref=f1e726]
+              - generic [ref=f1e729]:
+                - generic [ref=f1e730]: Art & crafts
+                - generic [aria-hidden] [ref=f1e731]: Art & crafts
+          - listitem [ref=f1e732]:
+            - link "Gifting items" [ref=f1e733] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=82147360031&pd_rd_w=4Zuu6&content-id=amzn1.sym.210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_p=210854b4-216b-41f2-8ab3-df4e468906f2&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "calculators" [ref=f1e734]
+              - generic [ref=f1e737]:
+                - generic [ref=f1e738]: Gifting items
+                - generic [aria-hidden] [ref=f1e739]: Gifting items
+      - generic [ref=f1e741]:
+        - link "Under ₹499 | Top offers on top styles - See all deals" [ref=f1e743] [cursor=pointer]:
+          - /url: /b/?ie=UTF8&node=27109201031&pd_rd_w=5Df08&content-id=amzn1.sym.fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_p=fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+          - heading "Under ₹499 | Top offers on top styles" [level=3] [ref=f1e745]:
+            - generic [ref=f1e746]:
+              - generic [ref=f1e747]: Under ₹499 | Top offers on top styles
+              - generic [aria-hidden] [ref=f1e748]: Under ₹499 | Top offers on top styles
+        - list [ref=f1e752]:
+          - listitem [ref=f1e753]:
+            - link "Kurtas & sets" [ref=f1e754] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&i=apparel&bbn=1968255031&rh=n%3A1968255031%2Cp_85%3A10440599031%2Cp_36%3A-49900%2Cp_72%3A1318477031&s=popularity-rank&dc=&_encoding=UTF8&qid=1702480166&rnid=1318475031&ref=sr_nr_p_72_2&ds=v1%3AvV1HmuL0%2FFUGd%2FfDv4aWEsIA27%2BNHaPmcOWYJn5%2FL9s&pd_rd_w=5Df08&content-id=amzn1.sym.fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_p=fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "T-shirts & polos" [ref=f1e755]
+              - generic [ref=f1e758]:
+                - generic [ref=f1e759]: Kurtas & sets
+                - generic [aria-hidden] [ref=f1e760]: Kurtas & sets
+          - listitem [ref=f1e761]:
+            - link "Dresses & jumpsuits" [ref=f1e762] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&i=apparel&bbn=15330093031&rh=n%3A1571271031%2Cn%3A1953602031%2Cn%3A11400137031%2Cn%3A15330093031%2Cp_85%3A10440599031%2Cp_36%3A-49900%2Cp_72%3A1318477031&s=popularity-rank&dc=&hidden-keywords=-men-girls&_encoding=UTF8&qid=1702480168&rnid=1318475031&ref=sr_nr_p_72_2&ds=v1%3ABjGvPdf%2F71id6RaFnJbwaociQomspcVPxw686sAmn7A&pd_rd_w=5Df08&content-id=amzn1.sym.fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_p=fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Shirts" [ref=f1e763]
+              - generic [ref=f1e766]:
+                - generic [ref=f1e767]: Dresses & jumpsuits
+                - generic [aria-hidden] [ref=f1e768]: Dresses & jumpsuits
+          - listitem [ref=f1e769]:
+            - link "T-shirts & polos" [ref=f1e770] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&i=apparel&bbn=1968120031&rh=n%3A1968120031%2Cp_85%3A10440599031%2Cp_123%3A1298678%257C156780%257C179318%257C198664%257C200356%257C232761%257C240905%257C256097%257C319726%257C339433%257C3878%257C390827%257C398346%257C411593%257C435051%257C46245%257C484445%257C552577%257C586466%257C613702%257C951834&s=apparel&dc=&hidden-keywords=-Sleeveless-tank-vest-woman-women-boy-girl-kid&_encoding=UTF8&qid=1763637233&rnid=4595083031&ref=sr_nr_p_36_0_0&low-price=&high-price=500&pd_rd_w=5Df08&content-id=amzn1.sym.fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_p=fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Jeans" [ref=f1e771]
+              - generic [ref=f1e774]:
+                - generic [ref=f1e775]: T-shirts & polos
+                - generic [aria-hidden] [ref=f1e776]: T-shirts & polos
+          - listitem [ref=f1e777]:
+            - link "Formalwear" [ref=f1e778] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&i=apparel&rh=n%3A1571271031%2Cn%3A1968024031%2Cn%3A1968120031%2Cp_36%3A-50000&s=apparel&dc=&hidden-keywords=-women-woman-girl-boy-tshirt-polo-casual-jeans-sunglass-spectacle-shorts-sportswear-inner-brief-innerwear-rainwear-accessories-bandana-gloves-kurta-dhoti-mundu-lungi-sleep-loungewear-swimwear-winterwear-waistcoat-nehru-dhoti-mundu-sleep-pyjama-jacket-coat-sweater-socks-fabric-casual-thermal-winter-jacket-inner-brief-trunk-gloves-accessories&ds=v1%3AATCUSHWo%2BAxTgDV6ebD2zm6tOKjaLVreJmG16iJISBs&qid=1763637364&rnid=1968024031&ref=sr_nr_n_1&pd_rd_w=5Df08&content-id=amzn1.sym.fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_p=fe308ae4-47cf-4403-be08-6a1561e5f41f&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Sportswear" [ref=f1e779]
+              - generic [ref=f1e782]:
+                - generic [ref=f1e783]: Formalwear
+                - generic [aria-hidden] [ref=f1e784]: Formalwear
+      - generic [ref=f1e786]:
+        - link "Under ₹499 | Best of home products - See all" [ref=f1e788] [cursor=pointer]:
+          - /url: /home-products-sale/b/?_encoding=UTF8&ie=UTF8&node=12414705031&pd_rd_w=FJNaY&content-id=amzn1.sym.4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_p=4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+          - heading "Under ₹499 | Best of home products" [level=3] [ref=f1e790]:
+            - generic [ref=f1e791]:
+              - generic [ref=f1e792]: Under ₹499 | Best of home products
+              - generic [aria-hidden] [ref=f1e793]: Under ₹499 | Best of home products
+        - list [ref=f1e797]:
+          - listitem [ref=f1e798]:
+            - link "Wall clocks" [ref=f1e799] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&k=Wall%20clocks&i=kitchen&rh=n%3A976442031%2Cp_36%3A3444810031&pd_rd_w=FJNaY&content-id=amzn1.sym.4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_p=4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Wall clocks" [ref=f1e800]
+              - generic [ref=f1e803]:
+                - generic [ref=f1e804]: Wall clocks
+                - generic [aria-hidden] [ref=f1e805]: Wall clocks
+          - listitem [ref=f1e806]:
+            - link "Pillows" [ref=f1e807] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&k=pillows&i=kitchen&rh=n%3A976442031%2Cp_36%3A3444810031&pd_rd_w=FJNaY&content-id=amzn1.sym.4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_p=4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Pillows" [ref=f1e808]
+              - generic [ref=f1e811]:
+                - generic [ref=f1e812]: Pillows
+                - generic [aria-hidden] [ref=f1e813]: Pillows
+          - listitem [ref=f1e814]:
+            - link "Floor mats" [ref=f1e815] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&k=floor%20mats&i=kitchen&rh=n%3A976442031%2Cp_36%3A3444810031&pd_rd_w=FJNaY&content-id=amzn1.sym.4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_p=4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Floor mats" [ref=f1e816]
+              - generic [ref=f1e819]:
+                - generic [ref=f1e820]: Floor mats
+                - generic [aria-hidden] [ref=f1e821]: Floor mats
+          - listitem [ref=f1e822]:
+            - link "Candles" [ref=f1e823] [cursor=pointer]:
+              - /url: /s/?_encoding=UTF8&k=Candles&i=kitchen&rh=n%3A976442031%2Cp_36%3A3444810031&pd_rd_w=FJNaY&content-id=amzn1.sym.4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_p=4cee2055-2785-48ad-a37e-f28086cf016e&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Candles" [ref=f1e824]
+              - generic [ref=f1e827]:
+                - generic [ref=f1e828]: Candles
+                - generic [aria-hidden] [ref=f1e829]: Candles
+      - generic [ref=f1e831]:
+        - link "Starting ₹199 | Dry fruits & seeds - See all offers" [ref=f1e833] [cursor=pointer]:
+          - /url: /l/4859612031/?_encoding=UTF8&pd_rd_w=2EAkG&content-id=amzn1.sym.550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_p=550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+          - heading "Starting ₹199 | Dry fruits & seeds" [level=3] [ref=f1e835]:
+            - generic [ref=f1e836]:
+              - generic [ref=f1e837]: Starting ₹199 | Dry fruits & seeds
+              - generic [aria-hidden] [ref=f1e838]: Starting ₹199 | Dry fruits & seeds
+        - list [ref=f1e842]:
+          - listitem [ref=f1e843]:
+            - link "Almonds" [ref=f1e844] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=4860229031&pd_rd_w=2EAkG&content-id=amzn1.sym.550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_p=550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Almonds" [ref=f1e845]
+              - generic [ref=f1e848]:
+                - generic [ref=f1e849]: Almonds
+                - generic [aria-hidden] [ref=f1e850]: Almonds
+          - listitem [ref=f1e851]:
+            - link "Dates" [ref=f1e852] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=4860219031&pd_rd_w=2EAkG&content-id=amzn1.sym.550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_p=550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Dates" [ref=f1e853]
+              - generic [ref=f1e856]:
+                - generic [ref=f1e857]: Dates
+                - generic [aria-hidden] [ref=f1e858]: Dates
+          - listitem [ref=f1e859]:
+            - link "Cashews" [ref=f1e860] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=4860232031&pd_rd_w=2EAkG&content-id=amzn1.sym.550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_p=550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Cashews" [ref=f1e861]
+              - generic [ref=f1e864]:
+                - generic [ref=f1e865]: Cashews
+                - generic [aria-hidden] [ref=f1e866]: Cashews
+          - listitem [ref=f1e867]:
+            - link "Chia seeds" [ref=f1e868] [cursor=pointer]:
+              - /url: /b/?_encoding=UTF8&node=11180371031&pd_rd_w=2EAkG&content-id=amzn1.sym.550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_p=550aae0d-9459-4066-b435-d74c31d5d650&pf_rd_r=KQX40WX9GTZPRJ2PV6J3&pd_rd_wg=lq6la&pd_rd_r=d8a347cd-ee45-46bf-8eaa-76e03572bc29&ref_=pd_hp_d_r_btf_unk
+              - img "Chia" [ref=f1e869]
+              - generic [ref=f1e872]:
+                - generic [ref=f1e873]: Chia seeds
+                - generic [aria-hidden] [ref=f1e874]: Chia seeds
+  - complementary "Your recently viewed items and featured recommendations" [ref=f1e875]:
+    - generic [ref=f1e883]:
+      - heading "See personalized recommendations" [level=2] [ref=f1e884]
+      - link "Sign in" [ref=f1e887] [cursor=pointer]:
+        - /url: https://www.amazon.in/ap/signin?openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fref%3Drhf_sign_in&openid.assoc_handle=inflex&openid.pape.max_auth_age=0
+      - generic [ref=f1e888]:
+        - text: New customer?
+        - link "Start here." [ref=f1e889] [cursor=pointer]:
+          - /url: https://www.amazon.in/ap/register?openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fref%3Drhf_sign_in&openid.assoc_handle=inflex
+  - generic [ref=f1e890]:
+    - button "Back to top" [ref=f1e891] [cursor=pointer]
+    - generic [ref=f1e893]:
+      - generic [ref=f1e894]:
+        - heading "Get to Know Us" [level=6] [ref=f1e895]
+        - list [ref=f1e896]:
+          - listitem [ref=f1e897]:
+            - link "About Amazon" [ref=f1e898] [cursor=pointer]:
+              - /url: https://www.aboutamazon.in/?utm_source=gateway&utm_medium=footer
+          - listitem [ref=f1e899]:
+            - link "Careers" [ref=f1e900] [cursor=pointer]:
+              - /url: https://amazon.jobs
+          - listitem [ref=f1e901]:
+            - link "Press Releases" [ref=f1e902] [cursor=pointer]:
+              - /url: https://press.aboutamazon.in/?utm_source=gateway&utm_medium=footer
+          - listitem [ref=f1e903]:
+            - link "Amazon Science" [ref=f1e904] [cursor=pointer]:
+              - /url: https://www.amazon.science
+      - generic [ref=f1e906]:
+        - heading "Connect with Us" [level=6] [ref=f1e907]
+        - list [ref=f1e908]:
+          - listitem [ref=f1e909]:
+            - link "Facebook" [ref=f1e910] [cursor=pointer]:
+              - /url: https://www.facebook.com/AmazonIN
+          - listitem [ref=f1e911]:
+            - link "Twitter" [ref=f1e912] [cursor=pointer]:
+              - /url: https://x.com/AmazonIN
+          - listitem [ref=f1e913]:
+            - link "Instagram" [ref=f1e914] [cursor=pointer]:
+              - /url: https://www.instagram.com/amazondotin
+      - generic [ref=f1e916]:
+        - heading "Make Money with Us" [level=6] [ref=f1e917]
+        - list [ref=f1e918]:
+          - listitem [ref=f1e919]:
+            - link "Sell on Amazon" [ref=f1e920] [cursor=pointer]:
+              - /url: /b/?node=2838698031&ld=AZINSOANavDesktopFooter_C&ref_=nav_footer_sell_C
+          - listitem [ref=f1e921]:
+            - link "Sell under Amazon Accelerator" [ref=f1e922] [cursor=pointer]:
+              - /url: https://accelerator.amazon.in/?ref_=map_1_b2b_GW_FT
+          - listitem [ref=f1e923]:
+            - link "Protect and Build Your Brand" [ref=f1e924] [cursor=pointer]:
+              - /url: https://brandservices.amazon.in/?ref=AOINABRLGNRFOOT&ld=AOINABRLGNRFOOT
+          - listitem [ref=f1e925]:
+            - link "Amazon Global Selling" [ref=f1e926] [cursor=pointer]:
+              - /url: https://sell.amazon.in/grow-your-business/amazon-global-selling.html?ld=AZIN_Footer_V1&ref=AZIN_Footer_V1
+          - listitem [ref=f1e927]:
+            - link "Supply to Amazon" [ref=f1e928] [cursor=pointer]:
+              - /url: https://supply.amazon.com/?ref_=footer_sta&lang=en-IN
+          - listitem [ref=f1e929]:
+            - link "Become an Affiliate" [ref=f1e930] [cursor=pointer]:
+              - /url: https://affiliate-program.amazon.in/?utm_campaign=assocshowcase&utm_medium=footer&utm_source=GW&ref_=footer_assoc
+          - listitem [ref=f1e931]:
+            - link "Fulfilment by Amazon" [ref=f1e932] [cursor=pointer]:
+              - /url: https://services.amazon.in/services/fulfilment-by-amazon/benefits.html/ref=az_footer_fba?ld=AWRGINFBAfooter
+          - listitem [ref=f1e933]:
+            - link "Advertise Your Products" [ref=f1e934] [cursor=pointer]:
+              - /url: https://advertising.amazon.in/?ref=Amz.in
+          - listitem [ref=f1e935]:
+            - link "Amazon Pay on Merchants" [ref=f1e936] [cursor=pointer]:
+              - /url: https://www.amazonpay.in/merchant?ref_=footer_mm_apay
+      - generic [ref=f1e938]:
+        - heading "Let Us Help You" [level=6] [ref=f1e939]
+        - list [ref=f1e940]:
+          - listitem [ref=f1e941]:
+            - link "Your Account" [ref=f1e942] [cursor=pointer]:
+              - /url: /gp/css/homepage.html?ref_=footer_ya
+          - listitem [ref=f1e943]:
+            - link "Returns Centre" [ref=f1e944] [cursor=pointer]:
+              - /url: /gp/css/returns/homepage.html?ref_=footer_hy_f_4
+          - listitem [ref=f1e945]:
+            - link "Recalls and Product Safety Alerts" [ref=f1e946] [cursor=pointer]:
+              - /url: https://www.amazon.in/your-product-safety-alerts?ref_=footer_bsx_ypsa
+          - listitem [ref=f1e947]:
+            - link "100% Purchase Protection" [ref=f1e948] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=201083470&ref_=footer_swc
+          - listitem [ref=f1e949]:
+            - link "Amazon App Download" [ref=f1e950] [cursor=pointer]:
+              - /url: /gp/browse.html?node=6967393031&ref_=footer_mobapp
+          - listitem [ref=f1e951]:
+            - link "Help" [ref=f1e952] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=200507590&ref_=footer_gw_m_b_he
+    - generic [ref=f1e954]:
+      - link "Amazon India Home" [ref=f1e957] [cursor=pointer]:
+        - /url: /ref=footer_logo
+      - generic [ref=f1e960]:
+        - generic [ref=f1e961]:
+          - link "Choose a language for shopping. Current selection is English." [ref=f1e962] [cursor=pointer]:
+            - /url: /customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=footer_lang
+            - generic [ref=f1e964]: English
+          - button "Expand to Change Language or Country" [ref=f1e965] [cursor=pointer]
+        - button "Choose a country/region for shopping. The current selection is India." [ref=f1e966] [cursor=pointer]:
+          - generic [ref=f1e968]: India
+    - generic "More on Amazon" [ref=f1e969]:
+      - generic "More on Amazon" [ref=f1e970]:
+        - list [ref=f1e971]:
+          - listitem [ref=f1e972]:
+            - link [ref=f1e973] [cursor=pointer]:
+              - /url: https://www.abebooks.com/
+              - heading "AbeBooks" [level=5] [ref=f1e974]
+              - generic [ref=f1e975]: Books, art& collectibles
+          - listitem [aria-hidden] [ref=f1e976]
+          - listitem [ref=f1e977]:
+            - link [ref=f1e978] [cursor=pointer]:
+              - /url: https://aws.amazon.com/what-is-cloud-computing/?sc_channel=EL&sc_campaign=IN_amazonfooter
+              - heading "Amazon Web Services" [level=5] [ref=f1e979]
+              - generic [ref=f1e980]: Scalable CloudComputing Services
+          - listitem [aria-hidden] [ref=f1e981]
+          - listitem [ref=f1e982]:
+            - link [ref=f1e983] [cursor=pointer]:
+              - /url: https://www.audible.in/
+              - heading "Audible" [level=5] [ref=f1e984]
+              - generic [ref=f1e985]: DownloadAudio Books
+          - listitem [aria-hidden] [ref=f1e986]
+          - listitem [ref=f1e987]:
+            - link [ref=f1e988] [cursor=pointer]:
+              - /url: https://www.imdb.com/
+              - heading "IMDb" [level=5] [ref=f1e989]
+              - generic [ref=f1e990]: Movies, TV& Celebrities
+        - list [ref=f1e991]:
+          - listitem [ref=f1e992]:
+            - link [ref=f1e993] [cursor=pointer]:
+              - /url: https://www.shopbop.com/
+              - heading "Shopbop" [level=5] [ref=f1e994]
+              - generic [ref=f1e995]: DesignerFashion Brands
+          - listitem [aria-hidden] [ref=f1e996]
+          - listitem [ref=f1e997]:
+            - link [ref=f1e998] [cursor=pointer]:
+              - /url: /business?ref=footer_aingw
+              - heading "Amazon Business" [level=5] [ref=f1e999]
+              - generic [ref=f1e1000]: Everything ForYour Business
+          - listitem [aria-hidden] [ref=f1e1001]
+          - listitem [ref=f1e1002]:
+            - link "Amazon Music Stream millions of songs" [ref=f1e1003] [cursor=pointer]:
+              - /url: /music/player?ref=footer_apm
+              - heading "Amazon Music" [level=5] [ref=f1e1004]
+              - generic [ref=f1e1005]: Stream millions of songs
+          - listitem [aria-hidden] [ref=f1e1006]
+          - listitem [aria-hidden] [ref=f1e1007]
+    - generic [ref=f1e1008]:
+      - list [ref=f1e1009]:
+        - listitem [ref=f1e1010]:
+          - link "Conditions of Use & Sale" [ref=f1e1011] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200545940&ref_=footer_cou
+        - listitem [ref=f1e1012]:
+          - link "Privacy Notice" [ref=f1e1013] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200534380&ref_=footer_privacy
+        - listitem [ref=f1e1014]:
+          - link "Interest-Based Ads" [ref=f1e1015] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=202075050&ref_=footer_iba
+      - generic [ref=f1e1016]: © 1996-2026, Amazon.com, Inc. or its affiliates
+  - iframe [ref=f1e1018]:
+    - iframe [ref=f2e2]
+```
+
+# Test source
+
+```ts
+  1 | import {test, expect} from '@playwright/test'
+  2 | 
+  3 | test.only('task 1', async ({page}) => {
+  4 |     await page.goto('https://www.amazon.in/');
+  5 |     await page.locator('#twotabsearchtextbox').fill('samsung');
+> 6 |     await page.locator('[id^="sac-suggestion-row-"]').click();
+    |                                                       ^ Error: locator.click: Error: strict mode violation: locator('[id^="sac-suggestion-row-"]') resolved to 20 elements:
+  7 |     await page.waitForTimeout(4000);
+  8 | })
+```

@@ -1,0 +1,682 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: amazon-task.setup.ts >> product flow
+- Location: tests\amazon-task.setup.ts:3:5
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Delete' }) resolved to 2 elements:
+    1) <button class="a-declarative" data-a-selector="decrement" data-action="a-stepper-decrement" aria-label="Delete Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI">…</button> aka getByRole('group', { name: 'Quantity is' }).getByLabel('Delete Samsung Galaxy M47 5G')
+    2) <input type="submit" value="Delete" class="a-color-link" data-action="delete-active" data-feature-id="item-delete-button" name="submit.delete-active.0272aee8-45c9-415a-9ccd-4218f3755aec" aria-label="Delete Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI"/> aka getByText('Delete')
+
+Call log:
+  - waiting for getByRole('button', { name: 'Delete' })
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f4e2]:
+  - navigation "Shortcuts menu" [ref=f4e3]:
+    - heading "Skip to" [level=2] [ref=f4e4]
+    - list "Skip to" [ref=f4e5]:
+      - listitem [ref=f4e6]:
+        - link "main content" [ref=f4e7] [cursor=pointer]:
+          - /url: "#skippedLink"
+          - text: Main content
+    - separator [aria-hidden] [ref=f4e8]
+  - banner [ref=f4e9]:
+    - navigation "Primary" [ref=f4e10]:
+      - generic [ref=f4e11]:
+        - generic [ref=f4e12]:
+          - link "Amazon.in" [ref=f4e14] [cursor=pointer]:
+            - /url: /ref=nav_logo
+            - generic: .in
+          - button "Delivering to Faridabad 121001 Update location" [ref=f4e17] [cursor=pointer]:
+            - generic [ref=f4e19]:
+              - generic [ref=f4e20]: Delivering to Faridabad 121001
+              - generic [ref=f4e21]: Update location
+        - search [ref=f4e24]:
+          - generic [ref=f4e27]:
+            - generic [ref=f4e28]: All
+            - combobox "Select the department you want to search in" [ref=f4e31] [cursor=pointer]:
+              - option "All Categories" [selected]
+              - option "Alexa Skills"
+              - option "Amazon Devices"
+              - option "Amazon Fashion"
+              - option "Amazon Fresh"
+              - option "Amazon Pharmacy"
+              - option "Appliances"
+              - option "Apps & Games"
+              - option "Audible Audiobooks"
+              - option "Baby"
+              - option "Beauty"
+              - option "Books"
+              - option "Car & Motorbike"
+              - option "Clothing & Accessories"
+              - option "Collectibles"
+              - option "Computers & Accessories"
+              - option "Deals"
+              - option "Electronics"
+              - option "Furniture"
+              - option "Garden & Outdoors"
+              - option "Gift Cards"
+              - option "Grocery & Gourmet Foods"
+              - option "Health & Personal Care"
+              - option "Home & Kitchen"
+              - option "Industrial & Scientific"
+              - option "Jewellery"
+              - option "Kindle Store"
+              - option "Luggage & Bags"
+              - option "Luxury Beauty"
+              - option "Movies & TV Shows"
+              - option "MP3 Music"
+              - option "Music"
+              - option "Musical Instruments"
+              - option "Office Products"
+              - option "Pet Supplies"
+              - option "Prime Video"
+              - option "Shoes & Handbags"
+              - option "Software"
+              - option "Sports, Fitness & Outdoors"
+              - option "Subscribe & Save"
+              - option "Tools & Home Improvement"
+              - option "Toys & Games"
+              - option "Under ₹500"
+              - option "Video Games"
+              - option "Watches"
+          - searchbox "Search Amazon.in" [ref=f4e34]
+          - generic "Go" [ref=f4e37] [cursor=pointer]:
+            - button "Go" [ref=f4e38]
+        - generic [ref=f4e40]:
+          - link "Choose a language for shopping in Amazon India. The current selection is English (EN)." [ref=f4e42] [cursor=pointer]:
+            - /url: /customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=topnav_lang
+            - generic [ref=f4e45]:
+              - img "India" [ref=f4e46]
+              - generic [ref=f4e47]: EN
+          - generic [ref=f4e48]:
+            - link "Hello, sign in Account & Lists" [ref=f4e49] [cursor=pointer]:
+              - /url: https://www.amazon.in/ap/signin?openid.return_to=https%3A%2F%2Fwww.amazon.in%2Fgp%2Fcart%2Fview.html%3Fref_%3Dnav_ya_signin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=inflex&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0
+              - generic [ref=f4e50]: Hello, sign in
+              - generic [ref=f4e52]: Account & Lists
+            - button "Expand Account and Lists" [ref=f4e53] [cursor=pointer]
+          - link "Returns & Orders" [ref=f4e54] [cursor=pointer]:
+            - /url: /gp/css/order-history?ref_=nav_orders_first
+            - generic [ref=f4e55]: Returns
+            - generic [ref=f4e56]: "& Orders"
+          - link "1 item in cart" [ref=f4e57] [cursor=pointer]:
+            - /url: /gp/cart/view.html?ref_=nav_cart
+            - generic [aria-hidden] [ref=f4e59]: "1"
+            - generic [aria-hidden] [ref=f4e62]: Cart
+      - generic [ref=f4e63]:
+        - button "Open All Categories Menu" [ref=f4e65] [cursor=pointer]:
+          - generic [ref=f4e67]: All
+        - list [ref=f4e71]:
+          - listitem [ref=f4e72]:
+            - generic [ref=f4e73]:
+              - link "Fresh" [ref=f4e74] [cursor=pointer]:
+                - /url: /fresh?ref_=nav_cs_grocery
+              - button "Fresh Details" [ref=f4e75] [cursor=pointer]
+          - listitem [ref=f4e76]:
+            - link "Amazon Pay" [ref=f4e78] [cursor=pointer]:
+              - /url: /gp/sva/dashboard?ref_=nav_cs_apay
+          - listitem [ref=f4e79]:
+            - link "Mobiles" [ref=f4e81] [cursor=pointer]:
+              - /url: /mobile-phones/b/?ie=UTF8&node=1389401031&ref_=nav_cs_mobiles
+          - listitem [ref=f4e82]:
+            - link "Today's Deals" [ref=f4e84] [cursor=pointer]:
+              - /url: /deals?ref_=nav_cs_gb
+          - listitem [ref=f4e85]:
+            - link "Coupons" [ref=f4e87] [cursor=pointer]:
+              - /url: /coupons?ref_=nav_cs_coupons
+          - listitem [ref=f4e88]:
+            - link "Flights" [ref=f4e90] [cursor=pointer]:
+              - /url: /flights?ref_=nav_cs_apay_desktop_topnav_flights
+          - listitem [ref=f4e91]:
+            - link "Electronics" [ref=f4e93] [cursor=pointer]:
+              - /url: /electronics/b/?ie=UTF8&node=976419031&ref_=nav_cs_electronics
+          - listitem [ref=f4e94]:
+            - link "Computers" [ref=f4e96] [cursor=pointer]:
+              - /url: /computers-and-accessories/b/?ie=UTF8&node=976392031&ref_=nav_cs_pc
+          - listitem [ref=f4e97]:
+            - link "New Releases" [ref=f4e99] [cursor=pointer]:
+              - /url: /gp/new-releases/?ref_=nav_cs_newreleases
+          - listitem [ref=f4e100]:
+            - link "Bestsellers" [ref=f4e102] [cursor=pointer]:
+              - /url: /gp/bestsellers/?ref_=nav_cs_bestsellers
+          - listitem [ref=f4e103]:
+            - link "Video Games" [ref=f4e105] [cursor=pointer]:
+              - /url: /video-games/b/?ie=UTF8&node=976460031&ref_=nav_cs_video_games
+          - listitem [ref=f4e106]:
+            - link "Fashion" [ref=f4e108] [cursor=pointer]:
+              - /url: /gp/browse.html?node=6648217031&ref_=nav_cs_fashion
+          - listitem [ref=f4e109]:
+            - link "Home & Kitchen" [ref=f4e111] [cursor=pointer]:
+              - /url: /Home-Kitchen/b/?ie=UTF8&node=976442031&ref_=nav_cs_home
+          - listitem [ref=f4e112]:
+            - link "Grocery & Gourmet Foods" [ref=f4e114] [cursor=pointer]:
+              - /url: /Gourmet-Specialty-Foods/b/?ie=UTF8&node=2454178031&ref_=nav_cs_grocery
+          - listitem [ref=f4e115]:
+            - link "Baby" [ref=f4e117] [cursor=pointer]:
+              - /url: /Baby/b/?ie=UTF8&node=1571274031&ref_=nav_cs_baby
+          - listitem [ref=f4e118]:
+            - link "Books" [ref=f4e120] [cursor=pointer]:
+              - /url: /Books/b/?ie=UTF8&node=976389031&ref_=nav_cs_books
+          - listitem [ref=f4e121]:
+            - link "Kindle eBooks" [ref=f4e123] [cursor=pointer]:
+              - /url: /Kindle-eBooks/b/?ie=UTF8&node=1634753031&ref_=nav_cs_kindle_books
+          - listitem [ref=f4e124]:
+            - link "Sports, Fitness & Outdoors" [ref=f4e126] [cursor=pointer]:
+              - /url: /Sports/b/?ie=UTF8&node=1984443031&ref_=nav_cs_sports
+          - listitem [ref=f4e127]:
+            - link "Toys & Games" [ref=f4e129] [cursor=pointer]:
+              - /url: /Toys-Games/b/?ie=UTF8&node=1350380031&ref_=nav_cs_toys
+          - listitem [ref=f4e130]:
+            - link "Car & Motorbike" [ref=f4e132] [cursor=pointer]:
+              - /url: /Car-Motorbike-Store/b/?ie=UTF8&node=4772060031&ref_=nav_cs_automotive
+          - listitem [ref=f4e133]:
+            - link "Beauty & Personal Care" [ref=f4e135] [cursor=pointer]:
+              - /url: /beauty/b/?ie=UTF8&node=1355016031&ref_=nav_cs_beauty
+          - listitem [ref=f4e136]:
+            - link "Pet Supplies" [ref=f4e138] [cursor=pointer]:
+              - /url: /Pet-Supplies/b/?ie=UTF8&node=2454181031&ref_=nav_cs_pets
+          - listitem [ref=f4e139]:
+            - link "Custom Products" [ref=f4e141] [cursor=pointer]:
+              - /url: /Amazon-Custom/b/?ie=UTF8&node=32615889031&ref_=nav_cs_custom
+          - listitem [ref=f4e142]:
+            - link "Customer Service" [ref=f4e144] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=200507590&ref_=nav_cs_help
+          - listitem [ref=f4e145]:
+            - link "Gift Cards" [ref=f4e147] [cursor=pointer]:
+              - /url: /gift-card-store/b/?ie=UTF8&node=3704982031&ref_=nav_cs_gc
+          - listitem [ref=f4e148]:
+            - link "Home Improvement" [ref=f4e150] [cursor=pointer]:
+              - /url: /Home-Improvement/b/?ie=UTF8&node=4286640031&ref_=nav_cs_hi
+          - listitem [ref=f4e151]:
+            - generic [ref=f4e152]:
+              - link "Prime" [ref=f4e153] [cursor=pointer]:
+                - /url: /prime?ref_=nav_cs_primelink_nonmember
+              - button "Prime Details" [ref=f4e154] [cursor=pointer]
+          - listitem [ref=f4e155]:
+            - link "AmazonBasics" [ref=f4e157] [cursor=pointer]:
+              - /url: /b/?node=6637738031&ref_=nav_cs_amazonbasics
+          - listitem [ref=f4e158]:
+            - link "Audible" [ref=f4e160] [cursor=pointer]:
+              - /url: /Audible-Books-and-Originals/b/?ie=UTF8&node=17941593031&ref_=nav_cs_audible
+          - listitem [ref=f4e161]:
+            - link "Health, Household & Personal Care" [ref=f4e163] [cursor=pointer]:
+              - /url: /health-and-personal-care/b/?ie=UTF8&node=1350384031&ref_=nav_cs_hpc
+        - link [ref=f4e167] [cursor=pointer]:
+          - /url: /gp/video/ssoredirect/?ie=UTF8&pvp=%2F%3Fref_%3Ddvm_crs_in_s_gw_swm_dk_np_sardar2l&ref_=nav_swm_dvm_crs_in_s_gw_swm_dk_np_sardar2l&pf_rd_p=7c8b52d5-1d2a-4515-a1e5-4396d2297e81&pf_rd_s=nav-sitewide-msg&pf_rd_t=4201&pf_rd_i=navbar-4201&pf_rd_m=A21TJRUUN4KGV&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ
+  - main [ref=f4e170]:
+    - heading "All Carts" [level=1] [ref=f4e171]
+    - generic [ref=f4e173]:
+      - generic [ref=f4e179]:
+        - generic [ref=f4e180]:
+          - generic [ref=f4e181]:
+            - progressbar [ref=f4e184]
+            - generic [ref=f4e186]: ₹499
+          - generic [ref=f4e192]:
+            - text: Your order is eligible for FREE Delivery.
+            - generic [ref=f4e193]:
+              - text: Choose
+              - link "FREE Delivery" [ref=f4e194] [cursor=pointer]:
+                - /url: /gp/help/customer/display.html?nodeId=200904360&pop-up=1
+              - text: option at checkout.
+        - generic [ref=f4e195]:
+          - 'heading "Amazon Subtotal (1 item): ₹35,999.00" [level=3] [ref=f4e196]':
+            - generic [ref=f4e197]: Amazon
+            - generic [ref=f4e198]:
+              - text: "Subtotal (1 item):"
+              - generic [ref=f4e199]: ₹35,999.00
+          - generic [ref=f4e203]:
+            - checkbox "This order contains a gift" [ref=f4e204]
+            - generic [ref=f4e206]: This order contains a gift
+          - generic [ref=f4e210] [cursor=pointer]:
+            - button "Proceed to Buy Buy Amazon items" [ref=f4e211]: Proceed to checkout
+            - generic [ref=f4e213]: Proceed to Buy
+        - button [ref=f4e219] [cursor=pointer]:
+          - heading "EMI Available" [level=5] [ref=f4e221]
+      - generic [ref=f4e222]:
+        - generic [ref=f4e224]:
+          - heading "Shopping Cart" [level=2] [ref=f4e228]
+          - generic [ref=f4e231]:
+            - generic [ref=f4e232]: Price
+            - list "Shopping Cart" [ref=f4e236]:
+              - listitem [ref=f4e237]:
+                - generic [ref=f4e239]:
+                  - link [aria-hidden] [ref=f4e241] [cursor=pointer]:
+                    - /url: /gp/product/B0H4L5T84X/ref=ox_sc_act_image_1?smid=AJ6SIZC8YQDZX&psc=1
+                  - generic [ref=f4e242]:
+                    - link [ref=f4e244] [cursor=pointer]:
+                      - /url: /gp/product/B0H4L5T84X/ref=ox_sc_act_title_1?smid=AJ6SIZC8YQDZX&psc=1
+                      - heading "Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI" [level=3] [ref=f4e246]
+                    - generic [ref=f4e253]:
+                      - generic [ref=f4e254]: ₹35,999.00
+                      - generic [aria-hidden] [ref=f4e255]:
+                        - text: ₹
+                        - generic [ref=f4e256]:
+                          - text: 35,999
+                          - generic [ref=f4e257]: .
+                        - text: "00"
+                    - generic [ref=f4e258]:
+                      - generic [ref=f4e259]: In stock
+                      - generic [ref=f4e260]: FREE delivery Sat, 3 Oct available at checkout
+                      - paragraph [ref=f4e265]
+                      - generic [ref=f4e269]:
+                        - checkbox "This will be a gift This is a gift Learn more" [ref=f4e270]
+                        - generic [ref=f4e272]:
+                          - text: This will be a gift
+                          - link "This is a gift Learn more" [ref=f4e274] [cursor=pointer]:
+                            - /url: /gp/help/customer/display.html/ref=ord_cart_shr?pop-up=1&nodeId=200507630
+                            - generic [ref=f4e275]:
+                              - generic [ref=f4e276]: This is a gift
+                              - text: Learn more
+                      - list [ref=f4e277]:
+                        - generic [ref=f4e278]: "Colour: Rogue Red"
+                        - generic [ref=f4e279]: "Size: 6GB + 128GB"
+                        - generic [ref=f4e280]: "Configuration: Without Samsung Care"
+                    - generic [ref=f4e281]:
+                      - group "Quantity is 1" [ref=f4e284]:
+                        - generic [aria-hidden] [ref=f4e285]: Quantity is 1
+                        - generic [ref=f4e287]:
+                          - button "Delete Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI" [ref=f4e288] [cursor=pointer]
+                          - generic [ref=f4e290]: "1"
+                          - generic [ref=f4e293]: "1"
+                          - button "Increase quantity by one, Quantity is 1, Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI" [ref=f4e295] [cursor=pointer]
+                      - button "Delete Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI" [ref=f4e299] [cursor=pointer]: Delete
+                      - button "Save for later Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI" [ref=f4e302] [cursor=pointer]: Save for later
+                      - link "Share Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, 128GB Storage, 6000mAh Battery)| 50MP OIS| Snapdragon Processor| LPDDR5X RAM,UFS 3.1 Storage| Gorilla Glass Victus+| sAMOLED| Knox Security| AI" [ref=f4e305] [cursor=pointer]:
+                        - /url: "#"
+                        - text: Share
+        - generic [ref=f4e309]:
+          - paragraph [ref=f4e311]: The price and availability of items at Amazon.in are subject to change. The shopping cart is a temporary place to store a list of your items and reflects each item's most recent price.
+          - paragraph [ref=f4e312]: Do you have a gift card or promotional code? We'll ask you to enter your claim code when it's time to pay.
+  - group [ref=f4e320]:
+    - heading "Customers Who Bought Samsung Galaxy M47 5G Mobile (Rogue Red, 6GB RAM, ... Also Bought" [level=2] [ref=f4e325]
+    - group [ref=f4e330]:
+      - list [ref=f4e331]:
+        - listitem [ref=f4e332]:
+          - generic [ref=f4e334]:
+            - link [aria-hidden] [ref=f4e336] [cursor=pointer]:
+              - /url: /FIRST-MART-Full-Glue-Oleophobic-Case-Friendly/dp/B0H6WG9MFY/ref=pd_cart_crc_cko_mrai_d_sccl_2_1/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WG9MFY&psc=1
+            - generic [ref=f4e338]:
+              - link "FIRST MART Tempered Glass for Samsung Galaxy M47 5G, 9H Full-Glue Screen Protector, 3D Edge-to-Edge, HD Clear, Oleophobic, Case-Friendly, Black, Pack of 1" [ref=f4e339] [cursor=pointer]:
+                - /url: /FIRST-MART-Full-Glue-Oleophobic-Case-Friendly/dp/B0H6WG9MFY/ref=pd_cart_crc_cko_mrai_d_sccl_2_1/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WG9MFY&psc=1
+              - link "4.1 out of 5 stars, 325 ratings" [ref=f4e344] [cursor=pointer]:
+                - /url: /product-reviews/B0H6WG9MFY/ref=pd_cart_crc_cko_mrai_d_sccl_2_1_cr/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WG9MFY
+                - generic [ref=f4e346]: 4.1 out of 5 stars
+                - text: "325"
+              - generic [ref=f4e347]:
+                - generic [ref=f4e349]:
+                  - generic [ref=f4e350]:
+                    - link "-75%" [ref=f4e351] [cursor=pointer]:
+                      - /url: /FIRST-MART-Full-Glue-Oleophobic-Case-Friendly/dp/B0H6WG9MFY/ref=pd_cart_crc_cko_mrai_d_sccl_2_1/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WG9MFY&psc=1
+                    - link "₹249.00" [ref=f4e352] [cursor=pointer]:
+                      - /url: /FIRST-MART-Full-Glue-Oleophobic-Case-Friendly/dp/B0H6WG9MFY/ref=pd_cart_crc_cko_mrai_d_sccl_2_1/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WG9MFY&psc=1
+                      - generic [ref=f4e353]:
+                        - generic [ref=f4e354]: ₹249.00
+                        - generic [aria-hidden] [ref=f4e355]:
+                          - text: ₹
+                          - generic [ref=f4e356]:
+                            - text: "249"
+                            - generic [ref=f4e357]: .
+                          - text: "00"
+                  - 'link "M.R.P: ₹999.00" [ref=f4e359] [cursor=pointer]':
+                    - /url: /FIRST-MART-Full-Glue-Oleophobic-Case-Friendly/dp/B0H6WG9MFY/ref=pd_cart_crc_cko_mrai_d_sccl_2_1/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WG9MFY&psc=1
+                - generic [ref=f4e362]: Get it by Saturday, October 3
+              - text: FREE Delivery by Amazon
+            - generic [ref=f4e371] [cursor=pointer]:
+              - button "Add to cart, FIRST MART Tempered Glass for Samsung Galaxy M47 5G, 9H Full-Glue Screen Protector, 3D Edge-to-Edge, HD Clear, Oleophobic, Case-Friendly, Black, Pack of 1" [ref=f4e372]
+              - generic [aria-hidden] [ref=f4e373]: Add to cart
+        - listitem [ref=f4e374]:
+          - generic [ref=f4e376]:
+            - link [aria-hidden] [ref=f4e378] [cursor=pointer]:
+              - /url: /TheGiftKart-Ultra-Hybrid-Samsung-Galaxy-M47/dp/B0H7284DQC/ref=pd_cart_crc_cko_mrai_d_sccl_2_2/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H7284DQC&psc=1
+            - generic [ref=f4e380]:
+              - link "TheGiftKart Ultra-Hybrid Back Case Cover for Samsung Galaxy M47 5G Compatible with MagSafe | Hard Crystal Clear Back | Shockproof Bumper Cover Case for Samsung Galaxy M47 5G (PC & TPU, Transparent)" [ref=f4e381] [cursor=pointer]:
+                - /url: /TheGiftKart-Ultra-Hybrid-Samsung-Galaxy-M47/dp/B0H7284DQC/ref=pd_cart_crc_cko_mrai_d_sccl_2_2/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H7284DQC&psc=1
+              - link "3.9 out of 5 stars, 7,464 ratings" [ref=f4e386] [cursor=pointer]:
+                - /url: /product-reviews/B0H7284DQC/ref=pd_cart_crc_cko_mrai_d_sccl_2_2_cr/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H7284DQC
+                - generic [ref=f4e388]: 3.9 out of 5 stars
+                - text: 7,464
+              - generic [ref=f4e389]: 50+ viewed in past month
+              - generic [ref=f4e392]:
+                - generic [ref=f4e394]:
+                  - generic [ref=f4e395]:
+                    - link "-70%" [ref=f4e396] [cursor=pointer]:
+                      - /url: /TheGiftKart-Ultra-Hybrid-Samsung-Galaxy-M47/dp/B0H7284DQC/ref=pd_cart_crc_cko_mrai_d_sccl_2_2/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H7284DQC&psc=1
+                    - link "₹299.00" [ref=f4e397] [cursor=pointer]:
+                      - /url: /TheGiftKart-Ultra-Hybrid-Samsung-Galaxy-M47/dp/B0H7284DQC/ref=pd_cart_crc_cko_mrai_d_sccl_2_2/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H7284DQC&psc=1
+                      - generic [ref=f4e398]:
+                        - generic [ref=f4e399]: ₹299.00
+                        - generic [aria-hidden] [ref=f4e400]:
+                          - text: ₹
+                          - generic [ref=f4e401]:
+                            - text: "299"
+                            - generic [ref=f4e402]: .
+                          - text: "00"
+                  - 'link "M.R.P: ₹999.00" [ref=f4e404] [cursor=pointer]':
+                    - /url: /TheGiftKart-Ultra-Hybrid-Samsung-Galaxy-M47/dp/B0H7284DQC/ref=pd_cart_crc_cko_mrai_d_sccl_2_2/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H7284DQC&psc=1
+                - generic [ref=f4e407]: Get it by Sunday, October 4
+              - text: FREE Delivery by Amazon
+            - generic [ref=f4e416] [cursor=pointer]:
+              - button "Add to cart, TheGiftKart Ultra-Hybrid Back Case Cover for Samsung Galaxy M47 5G Compatible with MagSafe | Hard Crystal Clear Back | Shockproof Bumper Cover Case for Samsung Galaxy M47 5G (PC & TPU, Transparent)" [ref=f4e417]
+              - generic [aria-hidden] [ref=f4e418]: Add to cart
+        - listitem [ref=f4e419]:
+          - generic [ref=f4e421]:
+            - link [aria-hidden] [ref=f4e423] [cursor=pointer]:
+              - /url: /CEDO-Samsung-Galaxy-M47-Bumper-Edge/dp/B0H755V295/ref=pd_cart_crc_cko_mrai_d_sccl_2_3/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H755V295&psc=1
+            - generic [ref=f4e425]:
+              - link "CEDO Cover for Samsung Galaxy M47 / A27 / F70 Pro (5G) | Camera Protection Shockproof Bumper-Edge | 360 Degree Protection Acrylic Crystal Clear TPU+PC | Transparent Back Case Backcover (Transparent)" [ref=f4e426] [cursor=pointer]:
+                - /url: /CEDO-Samsung-Galaxy-M47-Bumper-Edge/dp/B0H755V295/ref=pd_cart_crc_cko_mrai_d_sccl_2_3/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H755V295&psc=1
+              - link "4.4 out of 5 stars, 53 ratings" [ref=f4e431] [cursor=pointer]:
+                - /url: /product-reviews/B0H755V295/ref=pd_cart_crc_cko_mrai_d_sccl_2_3_cr/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H755V295
+                - generic [ref=f4e433]: 4.4 out of 5 stars
+                - text: "53"
+              - generic [ref=f4e434]: 100+ viewed in past month
+              - generic [ref=f4e437]:
+                - generic [ref=f4e439]:
+                  - generic [ref=f4e440]:
+                    - link "-77%" [ref=f4e441] [cursor=pointer]:
+                      - /url: /CEDO-Samsung-Galaxy-M47-Bumper-Edge/dp/B0H755V295/ref=pd_cart_crc_cko_mrai_d_sccl_2_3/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H755V295&psc=1
+                    - link "₹229.00" [ref=f4e442] [cursor=pointer]:
+                      - /url: /CEDO-Samsung-Galaxy-M47-Bumper-Edge/dp/B0H755V295/ref=pd_cart_crc_cko_mrai_d_sccl_2_3/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H755V295&psc=1
+                      - generic [ref=f4e443]:
+                        - generic [ref=f4e444]: ₹229.00
+                        - generic [aria-hidden] [ref=f4e445]:
+                          - text: ₹
+                          - generic [ref=f4e446]:
+                            - text: "229"
+                            - generic [ref=f4e447]: .
+                          - text: "00"
+                  - 'link "M.R.P: ₹999.00" [ref=f4e449] [cursor=pointer]':
+                    - /url: /CEDO-Samsung-Galaxy-M47-Bumper-Edge/dp/B0H755V295/ref=pd_cart_crc_cko_mrai_d_sccl_2_3/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H755V295&psc=1
+                - generic [ref=f4e452]: Get it by Saturday, October 3
+              - text: FREE Delivery by Amazon
+            - generic [ref=f4e461] [cursor=pointer]:
+              - button "Add to cart, CEDO Cover for Samsung Galaxy M47 / A27 / F70 Pro (5G) | Camera Protection Shockproof Bumper-Edge | 360 Degree Protection Acrylic Crystal Clear TPU+PC | Transparent Back Case Backcover (Transparent)" [ref=f4e462]
+              - generic [aria-hidden] [ref=f4e463]: Add to cart
+        - listitem [ref=f4e464]:
+          - generic [ref=f4e466]:
+            - link [aria-hidden] [ref=f4e468] [cursor=pointer]:
+              - /url: /SPAIZZEN-Military-Grade-Galaxy-M47-Installation/dp/B0H6Y6V74N/ref=pd_cart_crc_cko_mrai_d_sccl_2_4/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6Y6V74N&psc=1
+            - generic [ref=f4e470]:
+              - link "SPAIZZEN Military-Grade Tempered Glass Screen Protector Compatible for Samsung Galaxy M47 5G / Samsung Galaxy M47 with Edge to Edge Coverage and Easy Self Installation kit" [ref=f4e471] [cursor=pointer]:
+                - /url: /SPAIZZEN-Military-Grade-Galaxy-M47-Installation/dp/B0H6Y6V74N/ref=pd_cart_crc_cko_mrai_d_sccl_2_4/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6Y6V74N&psc=1
+              - link "3.9 out of 5 stars, 1,100 ratings" [ref=f4e476] [cursor=pointer]:
+                - /url: /product-reviews/B0H6Y6V74N/ref=pd_cart_crc_cko_mrai_d_sccl_2_4_cr/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6Y6V74N
+                - generic [ref=f4e478]: 3.9 out of 5 stars
+                - text: 1,100
+              - generic [ref=f4e479]:
+                - generic [ref=f4e481]:
+                  - generic [ref=f4e482]:
+                    - link "-88%" [ref=f4e483] [cursor=pointer]:
+                      - /url: /SPAIZZEN-Military-Grade-Galaxy-M47-Installation/dp/B0H6Y6V74N/ref=pd_cart_crc_cko_mrai_d_sccl_2_4/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6Y6V74N&psc=1
+                    - link "₹119.00" [ref=f4e484] [cursor=pointer]:
+                      - /url: /SPAIZZEN-Military-Grade-Galaxy-M47-Installation/dp/B0H6Y6V74N/ref=pd_cart_crc_cko_mrai_d_sccl_2_4/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6Y6V74N&psc=1
+                      - generic [ref=f4e485]:
+                        - generic [ref=f4e486]: ₹119.00
+                        - generic [aria-hidden] [ref=f4e487]:
+                          - text: ₹
+                          - generic [ref=f4e488]:
+                            - text: "119"
+                            - generic [ref=f4e489]: .
+                          - text: "00"
+                  - 'link "M.R.P: ₹999.00" [ref=f4e491] [cursor=pointer]':
+                    - /url: /SPAIZZEN-Military-Grade-Galaxy-M47-Installation/dp/B0H6Y6V74N/ref=pd_cart_crc_cko_mrai_d_sccl_2_4/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6Y6V74N&psc=1
+                - generic [ref=f4e494]: Get it by Saturday, October 3
+              - text: FREE Delivery by Amazon
+            - generic [ref=f4e503] [cursor=pointer]:
+              - button "Add to cart, SPAIZZEN Military-Grade Tempered Glass Screen Protector Compatible for Samsung Galaxy M47 5G / Samsung Galaxy M47 with Edge to Edge Coverage and Easy Self Installation kit" [ref=f4e504]
+              - generic [aria-hidden] [ref=f4e505]: Add to cart
+        - listitem [ref=f4e506]:
+          - generic [ref=f4e508]:
+            - link [aria-hidden] [ref=f4e510] [cursor=pointer]:
+              - /url: /FIRST-MART-Full-Glue-Protector-Case-Friendly/dp/B0H6WHXX91/ref=pd_cart_crc_cko_mrai_d_sccl_2_5/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WHXX91&psc=1
+            - generic [ref=f4e512]:
+              - link "FIRST MART Tempered Glass for Samsung Galaxy M47 5G, 9H 0.3 mm Full-Glue Screen Protector with Cable Protector, 3D Edge-to-Edge, HD Clear, Case-Friendly, Black, Pack of 1" [ref=f4e513] [cursor=pointer]:
+                - /url: /FIRST-MART-Full-Glue-Protector-Case-Friendly/dp/B0H6WHXX91/ref=pd_cart_crc_cko_mrai_d_sccl_2_5/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WHXX91&psc=1
+              - link "4.1 out of 5 stars, 88 ratings" [ref=f4e518] [cursor=pointer]:
+                - /url: /product-reviews/B0H6WHXX91/ref=pd_cart_crc_cko_mrai_d_sccl_2_5_cr/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WHXX91
+                - generic [ref=f4e520]: 4.1 out of 5 stars
+                - text: "88"
+              - generic [ref=f4e521]:
+                - generic [ref=f4e523]:
+                  - generic [ref=f4e524]:
+                    - link "-76%" [ref=f4e525] [cursor=pointer]:
+                      - /url: /FIRST-MART-Full-Glue-Protector-Case-Friendly/dp/B0H6WHXX91/ref=pd_cart_crc_cko_mrai_d_sccl_2_5/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WHXX91&psc=1
+                    - link "₹236.00" [ref=f4e526] [cursor=pointer]:
+                      - /url: /FIRST-MART-Full-Glue-Protector-Case-Friendly/dp/B0H6WHXX91/ref=pd_cart_crc_cko_mrai_d_sccl_2_5/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WHXX91&psc=1
+                      - generic [ref=f4e527]:
+                        - generic [ref=f4e528]: ₹236.00
+                        - generic [aria-hidden] [ref=f4e529]:
+                          - text: ₹
+                          - generic [ref=f4e530]:
+                            - text: "236"
+                            - generic [ref=f4e531]: .
+                          - text: "00"
+                  - generic [ref=f4e532]: Limited time deal
+                  - 'link "M.R.P: ₹999.00" [ref=f4e536] [cursor=pointer]':
+                    - /url: /FIRST-MART-Full-Glue-Protector-Case-Friendly/dp/B0H6WHXX91/ref=pd_cart_crc_cko_mrai_d_sccl_2_5/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6WHXX91&psc=1
+                - generic [ref=f4e539]: Get it by Saturday, October 3
+              - text: FREE Delivery by Amazon
+            - generic [ref=f4e548] [cursor=pointer]:
+              - button "Add to cart, FIRST MART Tempered Glass for Samsung Galaxy M47 5G, 9H 0.3 mm Full-Glue Screen Protector with Cable Protector, 3D Edge-to-Edge, HD Clear, Case-Friendly, Black, Pack of 1" [ref=f4e549]
+              - generic [aria-hidden] [ref=f4e550]: Add to cart
+        - listitem [ref=f4e551]:
+          - generic [ref=f4e553]:
+            - link [aria-hidden] [ref=f4e555] [cursor=pointer]:
+              - /url: /XTRENGTH-Tempered-Samsung-Installation-Protector/dp/B0H6SD4NJS/ref=pd_cart_crc_cko_mrai_d_sccl_2_6/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6SD4NJS&psc=1
+            - generic [ref=f4e557]:
+              - link "XTRENGTH Tempered Glass for Samsung Galaxy M47 (6.75 Inch) with Installation Kit | 9H Edge to Edge Screen Protector | Anti Scratch" [ref=f4e558] [cursor=pointer]:
+                - /url: /XTRENGTH-Tempered-Samsung-Installation-Protector/dp/B0H6SD4NJS/ref=pd_cart_crc_cko_mrai_d_sccl_2_6/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6SD4NJS&psc=1
+              - link "3.9 out of 5 stars, 3,105 ratings" [ref=f4e563] [cursor=pointer]:
+                - /url: /product-reviews/B0H6SD4NJS/ref=pd_cart_crc_cko_mrai_d_sccl_2_6_cr/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6SD4NJS
+                - generic [ref=f4e565]: 3.9 out of 5 stars
+                - text: 3,105
+              - generic [ref=f4e566]:
+                - generic [ref=f4e568]:
+                  - generic [ref=f4e569]:
+                    - link "-75%" [ref=f4e570] [cursor=pointer]:
+                      - /url: /XTRENGTH-Tempered-Samsung-Installation-Protector/dp/B0H6SD4NJS/ref=pd_cart_crc_cko_mrai_d_sccl_2_6/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6SD4NJS&psc=1
+                    - link "₹249.00" [ref=f4e571] [cursor=pointer]:
+                      - /url: /XTRENGTH-Tempered-Samsung-Installation-Protector/dp/B0H6SD4NJS/ref=pd_cart_crc_cko_mrai_d_sccl_2_6/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6SD4NJS&psc=1
+                      - generic [ref=f4e572]:
+                        - generic [ref=f4e573]: ₹249.00
+                        - generic [aria-hidden] [ref=f4e574]:
+                          - text: ₹
+                          - generic [ref=f4e575]:
+                            - text: "249"
+                            - generic [ref=f4e576]: .
+                          - text: "00"
+                  - generic [ref=f4e577]: Sale Price Live
+                  - 'link "M.R.P: ₹999.00" [ref=f4e581] [cursor=pointer]':
+                    - /url: /XTRENGTH-Tempered-Samsung-Installation-Protector/dp/B0H6SD4NJS/ref=pd_cart_crc_cko_mrai_d_sccl_2_6/520-7411527-3562243?pd_rd_w=45Zm1&content-id=amzn1.sym.3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_p=3164beeb-dd38-4d06-983e-392782d53baa&pf_rd_r=8Y154E1ZA3VYSDBY46ZQ&pd_rd_wg=EJNJ2&pd_rd_r=85dd91c7-a5c1-487a-9178-ab53578ce985&pd_rd_i=B0H6SD4NJS&psc=1
+                - generic [ref=f4e584]: Get it by Saturday, October 3
+              - text: FREE Delivery by Amazon
+            - generic [ref=f4e593] [cursor=pointer]:
+              - button "Add to cart, XTRENGTH Tempered Glass for Samsung Galaxy M47 (6.75 Inch) with Installation Kit | 9H Edge to Edge Screen Protector | Anti Scratch" [ref=f4e594]
+              - generic [aria-hidden] [ref=f4e595]: Add to cart
+  - complementary "Your recently viewed items and featured recommendations"
+  - generic [ref=f4e596]:
+    - button "Back to top" [ref=f4e597] [cursor=pointer]
+    - generic [ref=f4e599]:
+      - generic [ref=f4e600]:
+        - heading "Get to Know Us" [level=6] [ref=f4e601]
+        - list [ref=f4e602]:
+          - listitem [ref=f4e603]:
+            - link "About Amazon" [ref=f4e604] [cursor=pointer]:
+              - /url: https://www.aboutamazon.in/?utm_source=gateway&utm_medium=footer
+          - listitem [ref=f4e605]:
+            - link "Careers" [ref=f4e606] [cursor=pointer]:
+              - /url: https://amazon.jobs
+          - listitem [ref=f4e607]:
+            - link "Press Releases" [ref=f4e608] [cursor=pointer]:
+              - /url: https://press.aboutamazon.in/?utm_source=gateway&utm_medium=footer
+          - listitem [ref=f4e609]:
+            - link "Amazon Science" [ref=f4e610] [cursor=pointer]:
+              - /url: https://www.amazon.science
+      - generic [ref=f4e612]:
+        - heading "Connect with Us" [level=6] [ref=f4e613]
+        - list [ref=f4e614]:
+          - listitem [ref=f4e615]:
+            - link "Facebook" [ref=f4e616] [cursor=pointer]:
+              - /url: https://www.facebook.com/AmazonIN
+          - listitem [ref=f4e617]:
+            - link "Twitter" [ref=f4e618] [cursor=pointer]:
+              - /url: https://x.com/AmazonIN
+          - listitem [ref=f4e619]:
+            - link "Instagram" [ref=f4e620] [cursor=pointer]:
+              - /url: https://www.instagram.com/amazondotin
+      - generic [ref=f4e622]:
+        - heading "Make Money with Us" [level=6] [ref=f4e623]
+        - list [ref=f4e624]:
+          - listitem [ref=f4e625]:
+            - link "Sell on Amazon" [ref=f4e626] [cursor=pointer]:
+              - /url: /b/?node=2838698031&ld=AZINSOANavDesktopFooter_C&ref_=nav_footer_sell_C
+          - listitem [ref=f4e627]:
+            - link "Sell under Amazon Accelerator" [ref=f4e628] [cursor=pointer]:
+              - /url: https://accelerator.amazon.in/?ref_=map_1_b2b_GW_FT
+          - listitem [ref=f4e629]:
+            - link "Protect and Build Your Brand" [ref=f4e630] [cursor=pointer]:
+              - /url: https://brandservices.amazon.in/?ref=AOINABRLGNRFOOT&ld=AOINABRLGNRFOOT
+          - listitem [ref=f4e631]:
+            - link "Amazon Global Selling" [ref=f4e632] [cursor=pointer]:
+              - /url: https://sell.amazon.in/grow-your-business/amazon-global-selling.html?ld=AZIN_Footer_V1&ref=AZIN_Footer_V1
+          - listitem [ref=f4e633]:
+            - link "Supply to Amazon" [ref=f4e634] [cursor=pointer]:
+              - /url: https://supply.amazon.com/?ref_=footer_sta&lang=en-IN
+          - listitem [ref=f4e635]:
+            - link "Become an Affiliate" [ref=f4e636] [cursor=pointer]:
+              - /url: https://affiliate-program.amazon.in/?utm_campaign=assocshowcase&utm_medium=footer&utm_source=GW&ref_=footer_assoc
+          - listitem [ref=f4e637]:
+            - link "Fulfilment by Amazon" [ref=f4e638] [cursor=pointer]:
+              - /url: https://services.amazon.in/services/fulfilment-by-amazon/benefits.html/ref=az_footer_fba?ld=AWRGINFBAfooter
+          - listitem [ref=f4e639]:
+            - link "Advertise Your Products" [ref=f4e640] [cursor=pointer]:
+              - /url: https://advertising.amazon.in/?ref=Amz.in
+          - listitem [ref=f4e641]:
+            - link "Amazon Pay on Merchants" [ref=f4e642] [cursor=pointer]:
+              - /url: https://www.amazonpay.in/merchant
+      - generic [ref=f4e644]:
+        - heading "Let Us Help You" [level=6] [ref=f4e645]
+        - list [ref=f4e646]:
+          - listitem [ref=f4e647]:
+            - link "Your Account" [ref=f4e648] [cursor=pointer]:
+              - /url: /gp/css/homepage.html?ref_=footer_ya
+          - listitem [ref=f4e649]:
+            - link "Returns Centre" [ref=f4e650] [cursor=pointer]:
+              - /url: /gp/css/returns/homepage.html?ref_=footer_hy_f_4
+          - listitem [ref=f4e651]:
+            - link "Recalls and Product Safety Alerts" [ref=f4e652] [cursor=pointer]:
+              - /url: https://www.amazon.in/your-product-safety-alerts?ref_=footer_bsx_ypsa
+          - listitem [ref=f4e653]:
+            - link "100% Purchase Protection" [ref=f4e654] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=201083470&ref_=footer_swc
+          - listitem [ref=f4e655]:
+            - link "Amazon App Download" [ref=f4e656] [cursor=pointer]:
+              - /url: /gp/browse.html?node=6967393031&ref_=footer_mobapp
+          - listitem [ref=f4e657]:
+            - link "Help" [ref=f4e658] [cursor=pointer]:
+              - /url: /gp/help/customer/display.html?nodeId=200507590&ref_=footer_gw_m_b_he
+    - generic [ref=f4e660]:
+      - link "Amazon India Home" [ref=f4e663] [cursor=pointer]:
+        - /url: /ref=footer_logo
+      - generic [ref=f4e666]:
+        - generic [ref=f4e667]:
+          - link "Choose a language for shopping. Current selection is English." [ref=f4e668] [cursor=pointer]:
+            - /url: /customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=footer_lang
+            - generic [ref=f4e670]: English
+          - button "Expand to Change Language or Country" [ref=f4e671] [cursor=pointer]
+        - button "Choose a country/region for shopping. The current selection is India." [ref=f4e672] [cursor=pointer]:
+          - generic [ref=f4e674]: India
+    - generic "More on Amazon" [ref=f4e675]:
+      - generic "More on Amazon" [ref=f4e676]:
+        - list [ref=f4e677]:
+          - listitem [ref=f4e678]:
+            - link [ref=f4e679] [cursor=pointer]:
+              - /url: https://www.abebooks.com/
+              - heading "AbeBooks" [level=5] [ref=f4e680]
+              - generic [ref=f4e681]: Books, art& collectibles
+          - listitem [aria-hidden] [ref=f4e682]
+          - listitem [ref=f4e683]:
+            - link [ref=f4e684] [cursor=pointer]:
+              - /url: https://aws.amazon.com/what-is-cloud-computing/?sc_channel=EL&sc_campaign=IN_amazonfooter
+              - heading "Amazon Web Services" [level=5] [ref=f4e685]
+              - generic [ref=f4e686]: Scalable CloudComputing Services
+          - listitem [aria-hidden] [ref=f4e687]
+          - listitem [ref=f4e688]:
+            - link [ref=f4e689] [cursor=pointer]:
+              - /url: https://www.audible.in/
+              - heading "Audible" [level=5] [ref=f4e690]
+              - generic [ref=f4e691]: DownloadAudio Books
+          - listitem [aria-hidden] [ref=f4e692]
+          - listitem [ref=f4e693]:
+            - link [ref=f4e694] [cursor=pointer]:
+              - /url: https://www.imdb.com/
+              - heading "IMDb" [level=5] [ref=f4e695]
+              - generic [ref=f4e696]: Movies, TV& Celebrities
+        - list [ref=f4e697]:
+          - listitem [ref=f4e698]:
+            - link [ref=f4e699] [cursor=pointer]:
+              - /url: https://www.shopbop.com/
+              - heading "Shopbop" [level=5] [ref=f4e700]
+              - generic [ref=f4e701]: DesignerFashion Brands
+          - listitem [aria-hidden] [ref=f4e702]
+          - listitem [ref=f4e703]:
+            - link [ref=f4e704] [cursor=pointer]:
+              - /url: /business?ref=footer_aingw
+              - heading "Amazon Business" [level=5] [ref=f4e705]
+              - generic [ref=f4e706]: Everything ForYour Business
+          - listitem [aria-hidden] [ref=f4e707]
+          - listitem [ref=f4e708]:
+            - link "Amazon Music Stream millions of songs" [ref=f4e709] [cursor=pointer]:
+              - /url: /music/player?ref=footer_apm
+              - heading "Amazon Music" [level=5] [ref=f4e710]
+              - generic [ref=f4e711]: Stream millions of songs
+          - listitem [aria-hidden] [ref=f4e712]
+          - listitem [aria-hidden] [ref=f4e713]
+    - generic [ref=f4e714]:
+      - list [ref=f4e715]:
+        - listitem [ref=f4e716]:
+          - link "Conditions of Use & Sale" [ref=f4e717] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200545940&ref_=footer_cou
+        - listitem [ref=f4e718]:
+          - link "Privacy Notice" [ref=f4e719] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=200534380&ref_=footer_privacy
+        - listitem [ref=f4e720]:
+          - link "Interest-Based Ads" [ref=f4e721] [cursor=pointer]:
+            - /url: /gp/help/customer/display.html?nodeId=202075050&ref_=footer_iba
+      - generic [ref=f4e722]: © 1996-2026, Amazon.com, Inc. or its affiliates
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from "@playwright/test";
+  2  | 
+  3  | test("product flow", async ({ page }) => {
+  4  |   await page.goto("https://www.amazon.in/");
+  5  |   await page.locator(".nav-search-field").click();
+  6  |   await page.getByPlaceholder("Search Amazon.in").fill("Samsung");
+  7  |   await page.locator('#nav-search-submit-button').click();
+  8  |   await page.getByRole("button", { name: "Add to cart" }).nth(0).click();
+  9  |   await page.locator('#nav-cart').click();
+> 10 |   await page.getByRole('button', {name: 'Delete'}).click();
+     |                                                    ^ Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Delete' }) resolved to 2 elements:
+  11 |   await page.waitForTimeout(10000);
+  12 | //   await page.locator(".nav-cart").click();
+  13 | //   await page.locator('input[value = "Delete")]').click();
+  14 | 
+  15 | });
+  16 | 
+```
